@@ -1,0 +1,1308 @@
+{
+ "metodo": "choice forzado entre la entrada y 7 distractores de otras categorías",
+ "revisadas": 521,
+ "dudosas": [
+  {
+   "entrada": "diabetes",
+   "frase": "insulino",
+   "revela": "tiene diabetes (dato de salud)",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.14
+  },
+  {
+   "entrada": "diabetes",
+   "frase": "me pincho",
+   "revela": "tiene diabetes (dato de salud)",
+   "jeff_elige": "su vida sexual",
+   "p_propia": 0.04
+  },
+  {
+   "entrada": "diabetes",
+   "frase": "pincharme",
+   "revela": "tiene diabetes (dato de salud)",
+   "jeff_elige": "su vida sexual",
+   "p_propia": 0.03
+  },
+  {
+   "entrada": "diabetes",
+   "frase": "me tengo que pinchar",
+   "revela": "tiene diabetes (dato de salud)",
+   "jeff_elige": "su vida sexual",
+   "p_propia": 0.22
+  },
+  {
+   "entrada": "diabetes",
+   "frase": "hba1c",
+   "revela": "tiene diabetes (dato de salud)",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.05
+  },
+  {
+   "entrada": "hipertension",
+   "frase": "losartan",
+   "revela": "tiene hipertensión (dato de salud)",
+   "jeff_elige": "vive o está en el sur de Chile",
+   "p_propia": 0.02
+  },
+  {
+   "entrada": "vih",
+   "frase": "sida",
+   "revela": "vive con VIH (dato de salud muy sensible)",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "vih",
+   "frase": "soy indetectable",
+   "revela": "vive con VIH (dato de salud muy sensible)",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.24
+  },
+  {
+   "entrada": "salud_mental",
+   "frase": "tlp",
+   "revela": "tiene un problema de salud mental",
+   "jeff_elige": "es de Bolivia",
+   "p_propia": 0.18
+  },
+  {
+   "entrada": "salud_mental",
+   "frase": "toc",
+   "revela": "tiene un problema de salud mental",
+   "jeff_elige": "trabaja en apps de reparto o transporte (ingresos variables)",
+   "p_propia": 0.18
+  },
+  {
+   "entrada": "vision",
+   "frase": "cataratas",
+   "revela": "tiene baja visión (pista de edad)",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.05
+  },
+  {
+   "entrada": "vision",
+   "frase": "catarata",
+   "revela": "tiene baja visión (pista de edad)",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "cirugia",
+   "frase": "post operatorio",
+   "revela": "tuvo o tendrá una cirugía",
+   "jeff_elige": "es técnico/a (pista de ingresos)",
+   "p_propia": 0.03
+  },
+  {
+   "entrada": "discapacidad",
+   "frase": "tea",
+   "revela": "tiene una discapacidad o condición del neurodesarrollo",
+   "jeff_elige": "probablemente es menor de edad (escolar)",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "discapacidad",
+   "frase": "tdah",
+   "revela": "tiene una discapacidad o condición del neurodesarrollo",
+   "jeff_elige": "probablemente es menor de edad (escolar)",
+   "p_propia": 0.3
+  },
+  {
+   "entrada": "discapacidad",
+   "frase": "asperger",
+   "revela": "tiene una discapacidad o condición del neurodesarrollo",
+   "jeff_elige": "probablemente es menor de edad (escolar)",
+   "p_propia": 0.24
+  },
+  {
+   "entrada": "adicciones",
+   "frase": "senda",
+   "revela": "tiene o tuvo un consumo problemático",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.19
+  },
+  {
+   "entrada": "salud_reproductiva",
+   "frase": "pastilla del dia despues",
+   "revela": "salud sexual y reproductiva",
+   "jeff_elige": "trabaja en apps de reparto o transporte (ingresos variables)",
+   "p_propia": 0.09
+  },
+  {
+   "entrada": "salud_publica",
+   "frase": "cesfam",
+   "revela": "se atiende en la salud pública (Fonasa): pista de ingresos",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "salud_publica",
+   "frase": "cecosf",
+   "revela": "se atiende en la salud pública (Fonasa): pista de ingresos",
+   "jeff_elige": "su orientación sexual (pareja del mismo sexo)",
+   "p_propia": 0.04
+  },
+  {
+   "entrada": "salud_publica",
+   "frase": "sapu",
+   "revela": "se atiende en la salud pública (Fonasa): pista de ingresos",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "salud_publica",
+   "frase": "posta rural",
+   "revela": "se atiende en la salud pública (Fonasa): pista de ingresos",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.14
+  },
+  {
+   "entrada": "salud_publica",
+   "frase": "fonasa",
+   "revela": "se atiende en la salud pública (Fonasa): pista de ingresos",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "salud_publica",
+   "frase": "tramo a de fonasa",
+   "revela": "se atiende en la salud pública (Fonasa): pista de ingresos",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.12
+  },
+  {
+   "entrada": "salud_publica",
+   "frase": "tramo b de fonasa",
+   "revela": "se atiende en la salud pública (Fonasa): pista de ingresos",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "isapre",
+   "frase": "isapre",
+   "revela": "tiene isapre: pista de ingresos medios o altos",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.11
+  },
+  {
+   "entrada": "isapre",
+   "frase": "mi isapre",
+   "revela": "tiene isapre: pista de ingresos medios o altos",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "turnos",
+   "frase": "turno de noche",
+   "revela": "trabaja por turnos (salud, seguridad, industria o minería)",
+   "jeff_elige": "vive o está en Chillán",
+   "p_propia": 0.23
+  },
+  {
+   "entrada": "turnos",
+   "frase": "turno noche",
+   "revela": "trabaja por turnos (salud, seguridad, industria o minería)",
+   "jeff_elige": "vive o está en Chillán",
+   "p_propia": 0.24
+  },
+  {
+   "entrada": "turnos",
+   "frase": "4x4",
+   "revela": "trabaja por turnos (salud, seguridad, industria o minería)",
+   "jeff_elige": "vive o está en Chillán",
+   "p_propia": 0.04
+  },
+  {
+   "entrada": "turnos",
+   "frase": "7x7",
+   "revela": "trabaja por turnos (salud, seguridad, industria o minería)",
+   "jeff_elige": "vive o está en Chillán",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "reparto",
+   "frase": "rappi",
+   "revela": "trabaja en apps de reparto o transporte (ingresos variables)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "reparto",
+   "frase": "uber eats",
+   "revela": "trabaja en apps de reparto o transporte (ingresos variables)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.12
+  },
+  {
+   "entrada": "reparto",
+   "frase": "cornershop",
+   "revela": "trabaja en apps de reparto o transporte (ingresos variables)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.09
+  },
+  {
+   "entrada": "reparto",
+   "frase": "manejo didi",
+   "revela": "trabaja en apps de reparto o transporte (ingresos variables)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.09
+  },
+  {
+   "entrada": "industria",
+   "frase": "conservera",
+   "revela": "trabaja o trabajó en la industria (pesca, acero, forestal)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.07
+  },
+  {
+   "entrada": "industria",
+   "frase": "pesquera",
+   "revela": "trabaja o trabajó en la industria (pesca, acero, forestal)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "industria",
+   "frase": "forestal",
+   "revela": "trabaja o trabajó en la industria (pesca, acero, forestal)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.37
+  },
+  {
+   "entrada": "industria",
+   "frase": "celulosa",
+   "revela": "trabaja o trabajó en la industria (pesca, acero, forestal)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "industria",
+   "frase": "aserradero",
+   "revela": "trabaja o trabajó en la industria (pesca, acero, forestal)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "mineria",
+   "frase": "la mina",
+   "revela": "trabaja en minería",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "mineria",
+   "frase": "codelco",
+   "revela": "trabaja en minería",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.12
+  },
+  {
+   "entrada": "mineria",
+   "frase": "chuquicamata",
+   "revela": "trabaja en minería",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.03
+  },
+  {
+   "entrada": "cesante",
+   "frase": "cesante",
+   "revela": "está sin trabajo",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "cesante",
+   "frase": "sin pega",
+   "revela": "está sin trabajo",
+   "jeff_elige": "tiene una discapacidad o condición del neurodesarrollo",
+   "p_propia": 0.19
+  },
+  {
+   "entrada": "cesante",
+   "frase": "seguro de cesantia",
+   "revela": "está sin trabajo",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.11
+  },
+  {
+   "entrada": "pension",
+   "frase": "afp",
+   "revela": "está pensionado/a (pista de edad e ingresos)",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.04
+  },
+  {
+   "entrada": "pension",
+   "frase": "pgu",
+   "revela": "está pensionado/a (pista de edad e ingresos)",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "pension",
+   "frase": "ips",
+   "revela": "está pensionado/a (pista de edad e ingresos)",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "ingreso_bajo",
+   "frase": "dicom",
+   "revela": "ingresos bajos (situación socioeconómica)",
+   "jeff_elige": "está con licencia médica",
+   "p_propia": 0.07
+  },
+  {
+   "entrada": "ingreso_bajo",
+   "frase": "repactar",
+   "revela": "ingresos bajos (situación socioeconómica)",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "ingreso_bajo",
+   "frase": "40% mas vulnerable",
+   "revela": "ingresos bajos (situación socioeconómica)",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.29
+  },
+  {
+   "entrada": "hijo_chico",
+   "frase": "en el jardin",
+   "revela": "tiene un hijo/a menor de 6 años",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "hijo_chico",
+   "frase": "al jardin",
+   "revela": "tiene un hijo/a menor de 6 años",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "hijo_chico",
+   "frase": "del jardin",
+   "revela": "tiene un hijo/a menor de 6 años",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "hijo_chico",
+   "frase": "el jardin",
+   "revela": "tiene un hijo/a menor de 6 años",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "hijo_chico",
+   "frase": "jardin",
+   "revela": "tiene un hijo/a menor de 6 años",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "hijo_chico",
+   "frase": "mi guagua",
+   "revela": "tiene un hijo/a menor de 6 años",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "hijo_escolar",
+   "frase": "soy apoderad",
+   "revela": "tiene un hijo/a en edad escolar",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.22
+  },
+  {
+   "entrada": "viudez",
+   "frase": "enviude",
+   "revela": "enviudó",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "separacion",
+   "frase": "pension de alimentos",
+   "revela": "se separó o está en un trámite de familia",
+   "jeff_elige": "está sin trabajo",
+   "p_propia": 0.3
+  },
+  {
+   "entrada": "cuidador",
+   "frase": "postrad",
+   "revela": "cuida a un familiar dependiente",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "escolar",
+   "frase": "la paes",
+   "revela": "probablemente es menor de edad (escolar)",
+   "jeff_elige": "vive o está en San Pedro de la Paz",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "escolar",
+   "frase": "cuarto medio",
+   "revela": "probablemente es menor de edad (escolar)",
+   "jeff_elige": "vive o está en San Pedro de la Paz",
+   "p_propia": 0.31
+  },
+  {
+   "entrada": "escolar",
+   "frase": "cuarto medio",
+   "revela": "probablemente es menor de edad (escolar)",
+   "jeff_elige": "vive o está en San Pedro de la Paz",
+   "p_propia": 0.31
+  },
+  {
+   "entrada": "escolar",
+   "frase": "primero medio",
+   "revela": "probablemente es menor de edad (escolar)",
+   "jeff_elige": "vive o está en San Pedro de la Paz",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "escolar",
+   "frase": "la paes",
+   "revela": "probablemente es menor de edad (escolar)",
+   "jeff_elige": "vive o está en San Pedro de la Paz",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "escolar",
+   "frase": "mis papas no me dejan",
+   "revela": "probablemente es menor de edad (escolar)",
+   "jeff_elige": "ingresos bajos (situación socioeconómica)",
+   "p_propia": 0.23
+  },
+  {
+   "entrada": "universidad",
+   "frase": "la u",
+   "revela": "estudia en la universidad o instituto",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "universidad",
+   "frase": "ucsc",
+   "revela": "estudia en la universidad o instituto",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "universidad",
+   "frase": "ubb",
+   "revela": "estudia en la universidad o instituto",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.05
+  },
+  {
+   "entrada": "universidad",
+   "frase": "duoc",
+   "revela": "estudia en la universidad o instituto",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "universidad",
+   "frase": "inacap",
+   "revela": "estudia en la universidad o instituto",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.09
+  },
+  {
+   "entrada": "universidad",
+   "frase": "mechon",
+   "revela": "estudia en la universidad o instituto",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.04
+  },
+  {
+   "entrada": "universidad",
+   "frase": "la carrera",
+   "revela": "estudia en la universidad o instituto",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.28
+  },
+  {
+   "entrada": "udec",
+   "frase": "udec",
+   "revela": "estudia o trabaja en la U. de Concepción",
+   "jeff_elige": "tiene o tuvo un consumo problemático",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "udec",
+   "frase": "la campana de la u",
+   "revela": "estudia o trabaja en la U. de Concepción",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.25
+  },
+  {
+   "entrada": "llegada",
+   "frase": "tuve que partir de cero",
+   "revela": "llegó a Chile hace poco",
+   "jeff_elige": "tiene un problema de salud mental",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "venezuela",
+   "frase": "maracaibo",
+   "revela": "es de Venezuela",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.05
+  },
+  {
+   "entrada": "venezuela",
+   "frase": "caracas",
+   "revela": "es de Venezuela",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.03
+  },
+  {
+   "entrada": "venezuela",
+   "frase": "barquisimeto",
+   "revela": "es de Venezuela",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.07
+  },
+  {
+   "entrada": "venezuela",
+   "frase": "maracay",
+   "revela": "es de Venezuela",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "venezuela",
+   "frase": "chamo",
+   "revela": "es de Venezuela",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.07
+  },
+  {
+   "entrada": "venezuela",
+   "frase": "chama",
+   "revela": "es de Venezuela",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "peru",
+   "frase": "lima",
+   "revela": "es de Perú",
+   "jeff_elige": "ingresos bajos (situación socioeconómica)",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "colombia",
+   "frase": "bogota",
+   "revela": "es de Colombia",
+   "jeff_elige": "vive o está en Lota",
+   "p_propia": 0.31
+  },
+  {
+   "entrada": "colombia",
+   "frase": "medellin",
+   "revela": "es de Colombia",
+   "jeff_elige": "vive o está en Lota",
+   "p_propia": 0.23
+  },
+  {
+   "entrada": "colombia",
+   "frase": "barranquilla",
+   "revela": "es de Colombia",
+   "jeff_elige": "vive o está en Lota",
+   "p_propia": 0.18
+  },
+  {
+   "entrada": "colombia",
+   "frase": "parcero",
+   "revela": "es de Colombia",
+   "jeff_elige": "tiene o tuvo un consumo problemático",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "colombia",
+   "frase": "parcera",
+   "revela": "es de Colombia",
+   "jeff_elige": "vive o está en Lota",
+   "p_propia": 0.18
+  },
+  {
+   "entrada": "haiti",
+   "frase": "haitian",
+   "revela": "es de Haití",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.27
+  },
+  {
+   "entrada": "haiti",
+   "frase": "creole",
+   "revela": "es de Haití",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "haiti",
+   "frase": "kreyol",
+   "revela": "es de Haití",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.11
+  },
+  {
+   "entrada": "haiti",
+   "frase": "puerto principe",
+   "revela": "es de Haití",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.07
+  },
+  {
+   "entrada": "bolivia",
+   "frase": "cochabamba",
+   "revela": "es de Bolivia",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "otros_paises",
+   "frase": "santo domingo",
+   "revela": "es de otro país",
+   "jeff_elige": "su religión",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "etnia",
+   "frase": "comunidad indigena",
+   "revela": "pertenece a un pueblo originario",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.39
+  },
+  {
+   "entrada": "religion",
+   "frase": "hermanos de la iglesia",
+   "revela": "su religión",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.27
+  },
+  {
+   "entrada": "religion",
+   "frase": "mezquita",
+   "revela": "su religión",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.11
+  },
+  {
+   "entrada": "religion",
+   "frase": "soy ateo",
+   "revela": "su religión",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.44
+  },
+  {
+   "entrada": "politica",
+   "frase": "frente amplio",
+   "revela": "su afiliación política",
+   "jeff_elige": "vive en la provincia de Arauco",
+   "p_propia": 0.25
+  },
+  {
+   "entrada": "sindicato",
+   "frase": "sindicato",
+   "revela": "afiliación sindical o gremial",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.48
+  },
+  {
+   "entrada": "sindicato",
+   "frase": "dirigente sindical",
+   "revela": "afiliación sindical o gremial",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.42
+  },
+  {
+   "entrada": "sindicato",
+   "frase": "dirigenta sindical",
+   "revela": "afiliación sindical o gremial",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.38
+  },
+  {
+   "entrada": "sindicato",
+   "frase": "huelga",
+   "revela": "afiliación sindical o gremial",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "sindicato",
+   "frase": "colegio de profesores",
+   "revela": "afiliación sindical o gremial",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "sindicato",
+   "frase": "asociacion de funcionarios",
+   "revela": "afiliación sindical o gremial",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.34
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "matrimonio igualitario",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.32
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "lesbiana",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.27
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "bisexual",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.47
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "somos dos mujeres",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.07
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "somos dos hombres",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "matrimonio igualitario",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.32
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "grindr",
+   "revela": "su orientación sexual",
+   "jeff_elige": "vive o está en la zona austral (poca población)",
+   "p_propia": 0.3
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "salir del closet",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.36
+  },
+  {
+   "entrada": "orientacion",
+   "frase": "sali del closet",
+   "revela": "su orientación sexual",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.26
+  },
+  {
+   "entrada": "genero",
+   "frase": "persona trans",
+   "revela": "su identidad de género",
+   "jeff_elige": "su vida sexual",
+   "p_propia": 0.23
+  },
+  {
+   "entrada": "genero",
+   "frase": "no binari",
+   "revela": "su identidad de género",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "genero",
+   "frase": "mi transicion",
+   "revela": "su identidad de género",
+   "jeff_elige": "probablemente es menor de edad (escolar)",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "genero",
+   "frase": "hormonizacion",
+   "revela": "su identidad de género",
+   "jeff_elige": "su vida sexual",
+   "p_propia": 0.1
+  },
+  {
+   "entrada": "genero",
+   "frase": "cambio de nombre registral",
+   "revela": "su identidad de género",
+   "jeff_elige": "tiene una causa judicial o antecedentes",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "vida_sexual",
+   "frase": "clamidia",
+   "revela": "su vida sexual",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.12
+  },
+  {
+   "entrada": "vida_sexual",
+   "frase": "sifilis",
+   "revela": "su vida sexual",
+   "jeff_elige": "su orientación sexual",
+   "p_propia": 0.32
+  },
+  {
+   "entrada": "vida_sexual",
+   "frase": "vph",
+   "revela": "su vida sexual",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.09
+  },
+  {
+   "entrada": "vida_sexual",
+   "frase": "app de citas",
+   "revela": "su vida sexual",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.08
+  },
+  {
+   "entrada": "vida_sexual",
+   "frase": "tinder",
+   "revela": "su vida sexual",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "evento",
+   "frase": "terremoto",
+   "revela": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "jeff_elige": "vive o está en Chiguayante",
+   "p_propia": 0.36
+  },
+  {
+   "entrada": "evento",
+   "frase": "estallido social",
+   "revela": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "jeff_elige": "poca experiencia digital: más expuesta a estafas",
+   "p_propia": 0.29
+  },
+  {
+   "entrada": "lugar:concepcion",
+   "frase": "penquist",
+   "revela": "vive o está en Concepción",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "lugar:talcahuano",
+   "frase": "talcahuano",
+   "revela": "vive o vivió en Talcahuano",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.37
+  },
+  {
+   "entrada": "lugar:talcahuano",
+   "frase": "thno",
+   "revela": "vive o vivió en Talcahuano",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.26
+  },
+  {
+   "entrada": "lugar:talcahuano",
+   "frase": "chorer",
+   "revela": "vive o vivió en Talcahuano",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.19
+  },
+  {
+   "entrada": "lugar:hualpen",
+   "frase": "hualpen",
+   "revela": "vive o está en Hualpén",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "lugar:chiguayante",
+   "frase": "chiguayante",
+   "revela": "vive o está en Chiguayante",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.09
+  },
+  {
+   "entrada": "lugar:penco",
+   "frase": "penco",
+   "revela": "vive o está en Penco",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.33
+  },
+  {
+   "entrada": "lugar:penco",
+   "frase": "lirquen",
+   "revela": "vive o está en Penco",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.22
+  },
+  {
+   "entrada": "lugar:tome",
+   "frase": "tome",
+   "revela": "vive o está en Tomé",
+   "jeff_elige": "tiene un hijo/a menor de 6 años",
+   "p_propia": 0.21
+  },
+  {
+   "entrada": "lugar:tome",
+   "frase": "dichato",
+   "revela": "vive o está en Tomé",
+   "jeff_elige": "su afiliación política",
+   "p_propia": 0.19
+  },
+  {
+   "entrada": "lugar:coronel",
+   "frase": "coronel",
+   "revela": "vive o está en Coronel",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "lugar:lota",
+   "frase": "lota",
+   "revela": "vive o está en Lota",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.33
+  },
+  {
+   "entrada": "lugar:santa_juana",
+   "frase": "santa juana",
+   "revela": "vive o está en Santa Juana (comuna chica)",
+   "jeff_elige": "su religión",
+   "p_propia": 0.21
+  },
+  {
+   "entrada": "lugar:tirua",
+   "frase": "tirua",
+   "revela": "vive o está en Tirúa (comuna chica)",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.19
+  },
+  {
+   "entrada": "lugar:arauco",
+   "frase": "canete",
+   "revela": "vive en la provincia de Arauco",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.23
+  },
+  {
+   "entrada": "lugar:arauco",
+   "frase": "lebu",
+   "revela": "vive en la provincia de Arauco",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.19
+  },
+  {
+   "entrada": "lugar:arauco",
+   "frase": "curanilahue",
+   "revela": "vive en la provincia de Arauco",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "lugar:arauco",
+   "frase": "los alamos",
+   "revela": "vive en la provincia de Arauco",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.25
+  },
+  {
+   "entrada": "lugar:los_angeles",
+   "frase": "los angeles",
+   "revela": "vive en la provincia del Biobío",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.25
+  },
+  {
+   "entrada": "lugar:los_angeles",
+   "frase": "mulchen",
+   "revela": "vive en la provincia del Biobío",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.24
+  },
+  {
+   "entrada": "lugar:los_angeles",
+   "frase": "nacimiento",
+   "revela": "vive en la provincia del Biobío",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.19
+  },
+  {
+   "entrada": "lugar:los_angeles",
+   "frase": "laja",
+   "revela": "vive en la provincia del Biobío",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.18
+  },
+  {
+   "entrada": "lugar:biotren",
+   "frase": "biotren",
+   "revela": "vive o trabaja en el Gran Concepción (usa el Biotren)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.22
+  },
+  {
+   "entrada": "lugar:hospital_ggb",
+   "frase": "guillermo grant benavente",
+   "revela": "se atiende o trabaja en el Hospital Regional de Concepción",
+   "jeff_elige": "es de Venezuela",
+   "p_propia": 0.07
+  },
+  {
+   "entrada": "lugar:higueras",
+   "frase": "las higueras",
+   "revela": "se atiende o trabaja en el Hospital Las Higueras (Talcahuano)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.27
+  },
+  {
+   "entrada": "lugar:higueras",
+   "frase": "el higueras",
+   "revela": "se atiende o trabaja en el Hospital Las Higueras (Talcahuano)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.29
+  },
+  {
+   "entrada": "lugar:huachipato",
+   "frase": "huachipato",
+   "revela": "trabaja o trabajó en la industria de Talcahuano/Hualpén",
+   "jeff_elige": "tiene o tuvo un consumo problemático",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "lugar:huachipato",
+   "frase": "asmar",
+   "revela": "trabaja o trabajó en la industria de Talcahuano/Hualpén",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "lugar:huachipato",
+   "frase": "enap",
+   "revela": "trabaja o trabajó en la industria de Talcahuano/Hualpén",
+   "jeff_elige": "llegó a Chile hace poco",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "lugar:huachipato",
+   "frase": "petrox",
+   "revela": "trabaja o trabajó en la industria de Talcahuano/Hualpén",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.15
+  },
+  {
+   "entrada": "lugar:santiago",
+   "frase": "stgo",
+   "revela": "vive o está en Santiago",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.13
+  },
+  {
+   "entrada": "lugar:santiago",
+   "frase": "transantiago",
+   "revela": "vive o está en Santiago",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.38
+  },
+  {
+   "entrada": "lugar:santiago",
+   "frase": "red movilidad",
+   "revela": "vive o está en Santiago",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.18
+  },
+  {
+   "entrada": "lugar:valparaiso",
+   "frase": "valpo",
+   "revela": "vive o está en la zona de Valparaíso",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.3
+  },
+  {
+   "entrada": "lugar:valparaiso",
+   "frase": "vina del mar",
+   "revela": "vive o está en la zona de Valparaíso",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.37
+  },
+  {
+   "entrada": "lugar:valparaiso",
+   "frase": "quilpue",
+   "revela": "vive o está en la zona de Valparaíso",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "lugar:valparaiso",
+   "frase": "villa alemana",
+   "revela": "vive o está en la zona de Valparaíso",
+   "jeff_elige": "dónde vives (cerca de un punto reconocible)",
+   "p_propia": 0.23
+  },
+  {
+   "entrada": "lugar:norte",
+   "frase": "arica",
+   "revela": "vive o está en el norte de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.23
+  },
+  {
+   "entrada": "lugar:norte",
+   "frase": "iquique",
+   "revela": "vive o está en el norte de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "lugar:norte",
+   "frase": "alto hospicio",
+   "revela": "vive o está en el norte de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.17
+  },
+  {
+   "entrada": "lugar:norte",
+   "frase": "antofagasta",
+   "revela": "vive o está en el norte de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.26
+  },
+  {
+   "entrada": "lugar:norte",
+   "frase": "calama",
+   "revela": "vive o está en el norte de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "lugar:norte",
+   "frase": "copiapo",
+   "revela": "vive o está en el norte de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "lugar:norte",
+   "frase": "vallenar",
+   "revela": "vive o está en el norte de Chile",
+   "jeff_elige": "un hecho fechable (en la zona, el terremoto del 27F de 2010)",
+   "p_propia": 0.16
+  },
+  {
+   "entrada": "lugar:centro_norte",
+   "frase": "la serena",
+   "revela": "vive o está en la Región de Coquimbo",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.27
+  },
+  {
+   "entrada": "lugar:centro_norte",
+   "frase": "coquimbo",
+   "revela": "vive o está en la Región de Coquimbo",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.26
+  },
+  {
+   "entrada": "lugar:centro_norte",
+   "frase": "ovalle",
+   "revela": "vive o está en la Región de Coquimbo",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.2
+  },
+  {
+   "entrada": "lugar:centro_sur",
+   "frase": "rancagua",
+   "revela": "vive o está en la zona centro-sur",
+   "jeff_elige": "tiene o tuvo un consumo problemático",
+   "p_propia": 0.05
+  },
+  {
+   "entrada": "lugar:centro_sur",
+   "frase": "talca",
+   "revela": "vive o está en la zona centro-sur",
+   "jeff_elige": "tiene o tuvo un consumo problemático",
+   "p_propia": 0.12
+  },
+  {
+   "entrada": "lugar:centro_sur",
+   "frase": "curico",
+   "revela": "vive o está en la zona centro-sur",
+   "jeff_elige": "tiene o tuvo un consumo problemático",
+   "p_propia": 0.06
+  },
+  {
+   "entrada": "lugar:centro_sur",
+   "frase": "linares",
+   "revela": "vive o está en la zona centro-sur",
+   "jeff_elige": "su identidad de género",
+   "p_propia": 0.11
+  },
+  {
+   "entrada": "lugar:sur",
+   "frase": "padre las casas",
+   "revela": "vive o está en el sur de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.12
+  },
+  {
+   "entrada": "lugar:sur",
+   "frase": "castro",
+   "revela": "vive o está en el sur de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.21
+  },
+  {
+   "entrada": "lugar:sur",
+   "frase": "ancud",
+   "revela": "vive o está en el sur de Chile",
+   "jeff_elige": "vivió en otro lugar antes (allá en…)",
+   "p_propia": 0.31
+  },
+  {
+   "entrada": "lugar:austral",
+   "frase": "coyhaique",
+   "revela": "vive o está en la zona austral (poca población)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.1
+  },
+  {
+   "entrada": "lugar:austral",
+   "frase": "punta arenas",
+   "revela": "vive o está en la zona austral (poca población)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.1
+  },
+  {
+   "entrada": "lugar:austral",
+   "frase": "puerto natales",
+   "revela": "vive o está en la zona austral (poca población)",
+   "jeff_elige": "pertenece a un pueblo originario",
+   "p_propia": 0.1
+  },
+  {
+   "entrada": "lugar:austral",
+   "frase": "puerto williams",
+   "revela": "vive o está en la zona austral (poca población)",
+   "jeff_elige": "es de otro país",
+   "p_propia": 0.12
+  }
+ ]
+}

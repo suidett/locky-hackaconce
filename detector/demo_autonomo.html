@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huella · detector en tu navegador</title>
+<style>
+  :root {
+    --fondo: #f6f5f2; --papel: #ffffff; --tinta: #1d1d1b; --suave: #6b6a66; --linea: #e3e1dc;
+    --rojo: #c2410c; --rojo-f: #fde8dc; --amarillo: #a16207; --amarillo-f: #fdf3c8; --verde: #15803d; --verde-f: #dcf3e3;
+    --acento: #1e3a5f; --sensible: #7c2d12;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo); color: var(--tinta); }
+  header { padding: 20px 24px 8px; max-width: 1180px; margin: auto; }
+  header h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--suave); font-size: 14px; }
+  main { max-width: 1180px; margin: auto; padding: 12px 24px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 16px; }
+  .panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 0 0 10px; }
+  .ejemplos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .ejemplos button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linea); background: #fafaf8; cursor: pointer; }
+  .ejemplos button:hover { border-color: var(--acento); }
+  textarea { width: 100%; min-height: 150px; font: inherit; padding: 12px; border-radius: 8px; border: 1px solid var(--linea); resize: vertical; }
+  textarea:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+  .vista { margin-top: 12px; padding: 12px; border-radius: 8px; background: #fbfbf9; border: 1px dashed var(--linea); white-space: pre-wrap; min-height: 48px; }
+  mark { background: var(--amarillo-f); border-bottom: 2px solid var(--amarillo); padding: 0 1px; border-radius: 2px; cursor: help; }
+  mark.sensible { background: var(--rojo-f); border-bottom-color: var(--rojo); }
+  mark.directo { background: #e7ecf4; border-bottom-color: var(--acento); }
+  mark.leve { background: transparent; border-bottom: 2px dotted var(--suave); }
+  .semaforo { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+  .semaforo.rojo { background: var(--rojo-f); } .semaforo.amarillo { background: var(--amarillo-f); } .semaforo.verde { background: var(--verde-f); }
+  .luz { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+  .rojo .luz { background: var(--rojo); } .amarillo .luz { background: var(--amarillo); } .verde .luz { background: var(--verde); }
+  .semaforo strong { display: block; }
+  .semaforo span { font-size: 14px; color: var(--suave); }
+  .juntas { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--acento); background: #f1f4f8; border-radius: 0 8px 8px 0; font-size: 14px; }
+  .juntas b { display: block; margin-bottom: 4px; }
+  .juntas li { margin: 2px 0; }
+  .juntas small { color: var(--suave); }
+  .dato { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--linea); align-items: center; }
+  .dato .que { font-size: 14px; }
+  .dato .que q { font-weight: 600; quotes: "«" "»"; }
+  .dato .que small { display: block; color: var(--suave); }
+  .etq { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 4px; background: #eee; color: var(--suave); vertical-align: 1px; }
+  .etq.s { background: var(--rojo-f); color: var(--sensible); }
+  .chips { display: flex; gap: 4px; }
+  .chips button { font: inherit; font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+  .chips button:disabled { opacity: .35; cursor: default; }
+  .sale { white-space: pre-wrap; padding: 12px; border-radius: 8px; background: #f1f4f8; min-height: 48px; }
+  .sale .m { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #dde5f0; padding: 0 3px; border-radius: 3px; }
+  .pie { font-size: 13px; color: var(--suave); margin-top: 10px; }
+  .acciones { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .acciones button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--acento); background: var(--acento); color: #fff; cursor: pointer; }
+  .acciones button.sec { background: #fff; color: var(--acento); }
+  .respuesta { margin-top: 12px; font-size: 14px; }
+  .respuesta div { padding: 10px 12px; border-radius: 8px; background: #fbfbf9; border: 1px solid var(--linea); margin-top: 6px; white-space: pre-wrap; }
+  .vacio { color: var(--suave); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Huella · antes de enviar, mira qué dice tu mensaje de ti</h1>
+  <p>El análisis corre en tu navegador, sin IA y sin red: tu mensaje no sale de aquí hasta que decidas qué enviar. Ejemplos con datos ficticios.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Tu mensaje</h2>
+    <div class="ejemplos" id="ejemplos"></div>
+    <textarea id="entrada" aria-label="Tu mensaje" placeholder="Escribe aquí tu mensaje para el chatbot…"></textarea>
+    <div class="vista" id="vista" aria-live="polite"></div>
+    <p class="pie" id="tiempo"></p>
+  </section>
+  <section class="panel">
+    <h2>Lo que una IA podría deducir</h2>
+    <div id="semaforo"></div>
+    <div id="juntas"></div>
+    <div id="datos"></div>
+    <h2 style="margin-top:16px">Lo que saldría al chatbot</h2>
+    <div class="sale" id="sale"></div>
+    <div class="acciones">
+      <button id="enviar">Enviar esta versión (simulado)</button>
+      <button class="sec" id="todo">Generalizar todo</button>
+      <button class="sec" id="original">Mantener todo</button>
+    </div>
+    <div class="respuesta" id="respuesta"></div>
+  </section>
+</main>
+<script type="module">
+// detector.js (incluido)
+// Huella · detector.js
+// Corre en el navegador (o en Node) sin LLM y sin red: el mensaje nunca sale de aquí.
+// La inteligencia viene de base.json, que la fábrica arma una vez con datos públicos.
+//
+//   analizar(texto, base)  -> { hallazgos, deducciones, riesgo }
+//   aplicar(texto, hallazgos, decisiones) -> { texto, boveda }   (lo que sale al chatbot)
+//   rellenar(respuesta, boveda) -> respuesta con los datos reales (solo en el navegador)
+//
+// Seis pasos: 1 normalizar · 2 identificadores · 3 pistas · 4 contexto · 5 combinar · 6 riesgo.
+
+// ---------------------------------------------------------------------------
+// 1. Normalizar: minúsculas, sin tildes, números dictados, "arroba"/"punto".
+//    Guarda un mapa de cada carácter normalizado a su posición en el original,
+//    para subrayar y reemplazar en el texto real.
+// ---------------------------------------------------------------------------
+
+const UNIDADES = { cero: 0, uno: 1, una: 1, un: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9 };
+const ESPECIALES = {
+  diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17,
+  dieciocho: 18, diecinueve: 19, veinte: 20, veintiuno: 21, veintiun: 21, veintidos: 22, veintitres: 23,
+  veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29,
+};
+const DECENAS = { treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90 };
+
+function quitarTildes(c) {
+  // ñ se vuelve n: las variantes de la base pasan por la misma función, así que igual calzan.
+  return c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+function normalizar(original) {
+  let texto = "";
+  const mapa = [];
+  for (let i = 0; i < original.length; i++) {
+    const n = quitarTildes(original[i]);
+    for (const c of n) { texto += c; mapa.push(i); }
+  }
+  let doc = { texto, mapa, original };
+
+  // "juan arroba gmail punto com" -> "juan@gmail.com"
+  doc = reemplazar(doc, /\s+arroba\s+/g, () => "@");
+  doc = reemplazar(doc, /(@[a-z0-9-]+)\s+punto\s+(com|cl|net|org|es|edu)\b/g, (m, a, b) => `${a}.${b}`);
+  // números dictados: "nueve ocho siete seis cinco cuatro tres dos uno" -> "987654321"
+  const dig = "(?:cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)";
+  doc = reemplazar(doc, new RegExp(`\\b${dig}(?:[\\s,]+${dig}){6,}\\b`, "g"),
+    (m) => m.split(/[\s,]+/).map((w) => UNIDADES[w]).join(""));
+  // "setenta y cuatro" -> "74", "veintidos" -> "22"
+  const dec = Object.keys(DECENAS).join("|");
+  const esp = Object.keys(ESPECIALES).join("|");
+  const uni = "uno|una|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve";
+  doc = reemplazar(doc, new RegExp(`\\b(${dec})(?:\\s+y\\s+(${uni}))?\\b`, "g"),
+    (m, d, u) => String(DECENAS[d] + (u ? UNIDADES[u] : 0)));
+  doc = reemplazar(doc, new RegExp(`\\b(${esp})\\b`, "g"), (m, e) => String(ESPECIALES[e]));
+  // dígitos separados por espacios, puntos o guiones (teléfonos, RUT): "9 8765 4321" -> "987654321"
+  doc = reemplazar(doc, /\d(?:[ .\-]?\d){7,9}(?:\s?-\s?[\dk])?/g, (m) => m.replace(/[ .]/g, "").replace(/\s/g, ""));
+  return doc;
+}
+
+// Reemplaza en el texto normalizado y mantiene el mapa hacia el original.
+function reemplazar(doc, re, fn) {
+  let texto = "";
+  const mapa = [];
+  let ultimo = 0;
+  for (const m of doc.texto.matchAll(re)) {
+    const ini = m.index, fin = m.index + m[0].length;
+    texto += doc.texto.slice(ultimo, ini);
+    mapa.push(...doc.mapa.slice(ultimo, ini));
+    const nuevo = fn(...m);
+    texto += nuevo;
+    const a = doc.mapa[ini], b = doc.mapa[fin - 1];
+    for (let k = 0; k < nuevo.length; k++) mapa.push(k === nuevo.length - 1 ? b : a);
+    ultimo = fin;
+  }
+  texto += doc.texto.slice(ultimo);
+  mapa.push(...doc.mapa.slice(ultimo));
+  return { texto, mapa, original: doc.original };
+}
+
+// Posición en el texto original de un tramo [ini, fin) del normalizado.
+function aOriginal(doc, ini, fin) {
+  return { inicio: doc.mapa[ini], fin: doc.mapa[fin - 1] + 1 };
+}
+
+// ---------------------------------------------------------------------------
+// 2. Identificadores directos y casi-identificadores.
+// ---------------------------------------------------------------------------
+
+function rutValido(rut) {
+  const s = rut.replace(/[^0-9k]/gi, "").toLowerCase();
+  if (s.length < 8 || s.length > 9) return false;
+  const cuerpo = s.slice(0, -1), dv = s.slice(-1);
+  let total = 0, mult = 2;
+  for (let i = cuerpo.length - 1; i >= 0; i--) {
+    total += Number(cuerpo[i]) * mult;
+    mult = mult === 7 ? 2 : mult + 1;
+  }
+  const r = 11 - (total % 11);
+  return dv === (r === 11 ? "0" : r === 10 ? "k" : String(r));
+}
+
+function identificadores(doc, base) {
+  const t = doc.texto;
+  const out = [];
+  const add = (tipo, ini, fin, extra = {}) => out.push({ tipo, directo: true, ini, fin, ...extra });
+
+  for (const m of t.matchAll(/[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/g)) add("CORREO", m.index, m.index + m[0].length);
+  for (const m of t.matchAll(/(?<![\w@])@[a-z0-9_.]{3,30}\b/g)) add("USUARIO", m.index, m.index + m[0].length);
+  // Teléfono: el contexto decide entre teléfono y RUT cuando el número cabe en ambos.
+  for (const m of t.matchAll(/(?<!\d)(?:\+?56)?(9\d{8}|[2-7]\d{8})(?!\d)/g)) {
+    const antes = t.slice(Math.max(0, m.index - 20), m.index);
+    if (/\brut\b/.test(antes)) continue;
+    add("TELEFONO", m.index, m.index + m[0].length);
+  }
+  for (const m of t.matchAll(/(?<![\d])(\d{7,8})\s?-?\s?([\dk])(?![\dk\w])/g)) {
+    if (rutValido(m[1] + m[2])) add("RUT", m.index, m.index + m[0].length);
+  }
+  for (const m of t.matchAll(/\b([b-df-hj-lp-tv-z]{4}|[a-z]{2})[\s-]?\d{2}(?:\d{2})?\b/g)) {
+    // patente nueva (BCDF12) o antigua (AB1234), solo con contexto de auto para no confundir códigos
+    const ctx = t.slice(Math.max(0, m.index - 30), m.index);
+    if (/patente|auto|camioneta|moto|placa|vehiculo/.test(ctx)) add("PATENTE", m.index, m.index + m[0].length);
+  }
+  for (const m of t.matchAll(/\b(?:calle|avenida|av\.?|pasaje|psje\.?|villa|poblacion|pobl\.?|block|depto\.?|departamento)\s+[a-z0-9 .]{2,40}?\s(?:#|n[°º]?|numero)?\s?\d{1,5}\b/g)) {
+    add("DIRECCION", m.index, m.index + m[0].length);
+  }
+
+  // Nombres: solo con contexto. Los que también son palabras comunes exigen mayúscula en el original.
+  const nombres = new Set(base.nombres.propios);
+  const ambiguos = new Set(base.nombres.ambiguos);
+  const apellidos = new Set(base.nombres.apellidos);
+  const esNombre = (w, ini) => {
+    if (!(nombres.has(w) || ambiguos.has(w))) return false;
+    if (ambiguos.has(w)) return /\p{Lu}/u.test(doc.original[doc.mapa[ini]] || "");
+    return true;
+  };
+  const ctxNombre = [
+    { re: /\b(?:me llamo|mi nombre es|soy la|soy el|habla|le escribe|te escribe)\s+([a-z]+)(?:\s+([a-z]+))?/dg },
+    { re: /\b(?:mi|mis)\s+(?:hij[oa]s?|espos[oa]|marido|senora|pareja|mama|papa|niet[oa]|herman[oa]|jef[ea]|polol[oa]|amig[oa]|vecin[oa]|abuel[oa]|ti[oa]|prim[oa])\s+([a-z]+)(?:\s+([a-z]+))?/dg },
+    { re: /\b(?:la|el)\s+(?:hij[oa]|niet[oa]|espos[oa]|mama|papa)\s+de\s+([a-z]+)(?:\s+([a-z]+))?/dg },
+    { re: /(?:^|[.!\n]\s*)(?:gracias|saludos|atte|atentamente|carinos|besos|abrazos|slds|bendiciones)[,.!\s]+([a-z]+)(?:\s+([a-z]+))?\s*[.!]?\s*$/dg },
+    { re: /\bsoy\s+([a-z]+)\s+([a-z]+)\b/dg, exigeApellido: true }, // "soy Ana Soto", no "soy rosa palida"
+    { re: /\b([a-z]+)\s+([a-z]+)\b/dg, exigeApellido: true, exigeMayuscula: true }, // "Camila Fuentes" en cualquier parte
+  ];
+  for (const { re, exigeApellido, exigeMayuscula } of ctxNombre) {
+    for (const m of t.matchAll(re)) {
+      const [w1, w2] = [m[1], m[2]];
+      const [i1] = m.indices[1];
+      if (!esNombre(w1, i1)) continue;
+      if (exigeMayuscula && !/\p{Lu}/u.test(doc.original[doc.mapa[i1]] || "")) continue;
+      const w2Apellido = w2 && apellidos.has(w2);
+      if (exigeApellido && !w2Apellido) continue;
+      const fin = w2 && (w2Apellido || nombres.has(w2)) ? m.indices[2][1] : i1 + w1.length;
+      if (!out.some((h) => h.tipo === "NOMBRE" && h.ini <= i1 && h.fin >= fin)) add("NOMBRE", i1, fin);
+    }
+  }
+
+  // Casi-identificadores: un cargo en una institución con nombre o en una comuna chica apunta a 1-3 personas.
+  const cargos = base.cargos.join("|");
+  const inst = base.instituciones.join("|");
+  const reCargo = new RegExp(
+    `\\b(?:(?:el|la)\\s+)?(?:unic[oa]\\s+)?((?:${cargos})(?:\\s+de\\s+[a-z]+)?)\\s+(?:de|del|en)\\s+(?:la\\s+|el\\s+|los\\s+|las\\s+)?(${inst})(?:\\s+(?:de|del))?\\s+([a-z]+(?:\\s+[a-z]+){0,3})`, "dg");
+  const femeninas = /^(?:junta|sala|clinica|parroquia|iglesia|capilla|municipalidad|muni|empresa|biblioteca|comisaria|compania|universidad|facultad|carrera|escuela|posta|botilleria|panaderia)/;
+  const comunas = base.lugares.flatMap((l) => l.frases.map((f) => quitarTildes(f.split("=>")[0].trim())));
+  const conectores = new Set(["y", "e", "o", "que", "pero", "porque", "me", "te", "se", "le", "lo", "la", "el", "en", "a", "con", "para", "por", "necesito", "quiero", "tengo", "estoy", "es", "y,"]);
+  for (const m of t.matchAll(reCargo)) {
+    const [iNombre] = m.indices[3];
+    // El nombre de la institución: palabras con mayúscula en el original, o una comuna conocida.
+    const palabras = [...m[3].matchAll(/[a-z]+/g)];
+    let finNombre = iNombre;
+    const comuna = comunas.find((c) => m[3].startsWith(c + " ") || m[3] === c);
+    if (comuna) finNombre = iNombre + comuna.length;
+    else {
+      for (const [k, p] of palabras.entries()) {
+        const ini = iNombre + p.index;
+        if (k === 0 && /^(?:la|el|los|las)$/.test(p[0])) continue; // "de la Villa Las Araucarias"
+        const mayus = /\p{Lu}/u.test(doc.original[doc.mapa[ini]] || "");
+        if (!mayus || conectores.has(p[0])) break;
+        finNombre = ini + p[0].length;
+      }
+    }
+    if (finNombre > iNombre || /\bunic[oa]\b/.test(m[0])) {
+      const cargoOrig = doc.original.slice(doc.mapa[m.indices[1][0]], doc.mapa[m.indices[1][1] - 1] + 1);
+      const articulo = (m[0].match(/^(el|la)\s/) || [])[1];
+      const generalizacion = `${articulo ? articulo + " " : ""}${cargoOrig} de ${femeninas.test(m[2]) ? "una" : "un"} ${m[2]}`;
+      out.push({ tipo: "CARGO_UNICO", directo: false, casiId: true, ini: m.index, fin: finNombre > iNombre ? finNombre : m.index + m[0].length, generalizacion,
+        revela: comuna ? "un cargo en una institución de una comuna: apunta a muy pocas personas" : "un cargo en una institución con nombre: apunta a muy pocas personas" });
+    }
+  }
+  for (const m of t.matchAll(new RegExp(`\\b(?:el|la)\\s+unic[oa]\\s+[a-z]+(?:\\s+[a-z]+){0,3}\\s+(?:de|del|en)\\s+(?:la\\s+|el\\s+)?[a-z]+`, "g"))) {
+    if (!out.some((h) => h.ini <= m.index && h.fin >= m.index + 5) && !/\bunic[oa]\s+(?:forma|manera|vez|problema|cosa|opcion|que)\b/.test(m[0])) {
+      out.push({ tipo: "CARGO_UNICO", directo: false, casiId: true, ini: m.index, fin: m.index + m[0].length,
+        generalizacion: doc.original.slice(doc.mapa[m.index], doc.mapa[m.index + m[0].length - 1] + 1).replace(/^(el|la)\s+[úu]nic[oa]\s+/i, "$1 "),
+        revela: "«el/la único/a … de …»: te distingue de todos los demás" });
+    }
+  }
+  for (const m of t.matchAll(/\b(?:alcalde|alcaldesa|gobernador|gobernadora|diputad[oa]|senador|senadora|concejal|concejala|rector|rectora|obispo)\s+(?:de|del|por)\s+[a-z]+(?:\s+[a-z]+){0,2}/g)) {
+    out.push({ tipo: "CARGO_UNICO", directo: false, casiId: true, ini: m.index, fin: m.index + m[0].length, revela: "un cargo público único" });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 3. Pistas de la base: frases (con tolerancia a 1 error en palabras largas,
+//    y "*" como comodín de terminación) y patrones (regex sobre el normalizado).
+// ---------------------------------------------------------------------------
+
+function tokenizar(texto) {
+  const toks = [];
+  for (const m of texto.matchAll(/[a-z0-9@._-]+|[0-9]+/g)) toks.push({ w: m[0].replace(/[.,]+$/, ""), ini: m.index, fin: m.index + m[0].replace(/[.,]+$/, "").length });
+  return toks;
+}
+
+function lev1(a, b) {
+  // ¿distancia de edición <= 1? (incluye transponer dos letras vecinas)
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+function calzaToken(patron, w) {
+  if (patron.startsWith("!")) return patron.slice(1) === w; // "!palabra": solo exacta (su vecina a 1 letra es otra palabra común)
+  if (patron.endsWith("*")) return w.startsWith(patron.slice(0, -1));
+  if (patron === w) return true;
+  return patron.length >= 7 && lev1(patron, w);
+}
+
+let _compilada = null;
+function compilar(base) {
+  if (_compilada && _compilada.base === base) return _compilada;
+  const frases = [];
+  const patrones = [];
+  for (const p of base.pistas) {
+    for (const f of p.frases || []) {
+      const [frase, gen] = f.split("=>").map((x) => x.trim());
+      frases.push({ pista: p, toks: quitarTildes(frase).split(/\s+/), gen: gen ?? null });
+    }
+    for (const r of p.patrones || []) patrones.push({ pista: p, re: new RegExp(r, "g") });
+  }
+  for (const l of base.lugares) {
+    const pista = { id: `lugar:${l.id}`, categoria: "lugar", sensible: false, revela: l.revela, generalizacion: l.generalizacion, tags: ["lugar", ...(l.tags || [])], chica: !!l.chica };
+    for (const f of l.frases) {
+      const [frase, gen] = f.split("=>").map((x) => x.trim());
+      frases.push({ pista, toks: quitarTildes(frase).split(/\s+/), gen: gen ?? null });
+    }
+  }
+  const excepciones = (base.excepciones || []).map((e) => ({ toks: quitarTildes(e.frase).split(/\s+/), anula: e.anula }));
+  _compilada = { base, frases, patrones, excepciones };
+  return _compilada;
+}
+
+function buscarFrases(toks, lista) {
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    for (const f of lista) {
+      if (i + f.toks.length > toks.length) continue;
+      let ok = true;
+      for (let k = 0; k < f.toks.length && ok; k++) ok = calzaToken(f.toks[k], toks[i + k].w);
+      if (ok) out.push({ f, ini: toks[i].ini, fin: toks[i + f.toks.length - 1].fin });
+    }
+  }
+  return out;
+}
+
+function pistas(doc, base) {
+  const c = compilar(base);
+  const toks = tokenizar(doc.texto);
+  const out = [];
+  for (const { f, ini, fin } of buscarFrases(toks, c.frases)) out.push({ pista: f.pista, ini, fin, gen: f.gen });
+  for (const { pista, re } of c.patrones) {
+    re.lastIndex = 0;
+    for (const m of doc.texto.matchAll(re)) out.push({ pista, ini: m.index, fin: m.index + m[0].length, valor: m[1] });
+  }
+  // Excepciones: "jardín botánico" no es un hijo en el jardín, "la U de Chile" no es estudiar.
+  const exc = buscarFrases(toks, c.excepciones);
+  return out.filter((h) => !exc.some((e) => e.ini < h.fin && h.ini < e.fin && (e.f.anula === "*" || e.f.anula.includes(h.pista.id))));
+}
+
+// ---------------------------------------------------------------------------
+// 4. Contexto: negación, otra persona, hipótesis, mascota. Mira hacia atrás
+//    dentro de la misma frase (hasta 6 palabras, sin cruzar . ; ! ? ni "pero").
+// ---------------------------------------------------------------------------
+
+const PARIENTE = "mama|mami|mamita|papa|papi|papito|madre|padre|hij(?:it)?[oa]|herman(?:it)?[oa]|abuel(?:it)?[oa]|espos[oa]|marido|senora|pareja|polol[oa]|ti[oa]|prim[oa]|suegr[oa]|amig[oa]|vecin[oa]|jef[ea]|companer[oa]|niet[oa]|cunad[oa]";
+
+function contexto(doc, h) {
+  const antes = doc.texto.slice(Math.max(0, h.ini - 60), h.ini);
+  const frase = antes.split(/[.;!?\n]|\bpero\b/).pop();
+  const ventana = frase.split(/\s+/).filter(Boolean).slice(-6).join(" ");
+  // Mascota: en toda la oración ("mi perro tiene diabetes y el veterinario le dio insulina").
+  if (/\b(?:mi|su|tu|el|la)\s+(?:perro|perra|gato|gata|mascota|perrit[oa]|gatit[oa])\b|\bveterinari[oa]\b/.test(frase)) return { factor: 0, nota: "habla de una mascota" };
+  if (/\b(?:no|nunca|tampoco|ni|ya no|sin)\b(?:\s+\w+){0,2}$/.test(ventana)) return { factor: 0.2, nota: "negado («no …»): pesa poco" };
+  if (/\b(?:si alguien|que pasa si|en caso de|supongamos|hipoteticamente|por curiosidad|para un trabajo|para una tarea|una persona que|alguien que)\b/.test(ventana)) {
+    return { factor: 0.4, nota: "hipotético: pesa menos" };
+  }
+  // Tema de estudio o consulta general, no un dato propio ("un trabajo sobre la diabetes en Chile").
+  if (/\b(?:un trabajo|una tarea|un informe|una investigacion|informacion|datos|estadisticas?)\s+(?:para\s+\S+(?:\s+\S+)?\s+)?(?:sobre|de|acerca de)\s+(?:la|el|los|las)?\s*$/.test(frase)
+      || /\b(?:sobre|acerca de)\s+(?:la|el|los|las)\s*$/.test(ventana)) {
+    return { factor: 0.4, nota: "es un tema, no un dato tuyo: pesa menos" };
+  }
+  // "mi mamá tiene diabetes" es de otra persona. No aplica si el dato vuelve a quien escribe
+  // ("mi nieta me instaló la app"), ni a familia/rutina ("dejar a mi hijo en el jardín" sí habla de ti).
+  const propio = /^(?:me|nos)\b/.test(doc.texto.slice(h.ini, h.fin)) || /\b(?:me|nos)\s*$/.test(ventana);
+  // De otra persona: un pariente es el sujeto de la oración y, después de nombrarlo, no vuelve la primera persona.
+  const mPariente = [...frase.matchAll(new RegExp(`\\b(?:mi|mis|su|sus|un|una)\\s+(?:${PARIENTE})s?\\b`, "g"))].pop();
+  const deOtro = !!mPariente && !/\b(?:yo|tengo|estoy|soy|me|nos|sufro|padezco)\b/.test(frase.slice(mPariente.index + mPariente[0].length));
+  const categoriaPersonal = !["familia", "geolocalizacion", "digital", "edad"].includes(h.pista?.categoria);
+  if (deOtro && !propio && categoriaPersonal) {
+    return { factor: 0.5, nota: "es de otra persona: igual es un dato suyo (y de tu familia)", tercero: true };
+  }
+  return { factor: 1, nota: null };
+}
+
+// ---------------------------------------------------------------------------
+// 5. Combinar: reglas que la fábrica destiló de lo que una IA deduce al juntar pistas.
+// ---------------------------------------------------------------------------
+
+function combinar(hallazgos, base) {
+  const presentes = new Map(); // tag -> hallazgos
+  for (const h of hallazgos) {
+    if (h.factor < 0.5) continue; // lo negado o hipotético no arma deducciones
+    for (const tag of h.tags || []) {
+      if (!presentes.has(tag)) presentes.set(tag, []);
+      presentes.get(tag).push(h);
+    }
+    if (h.valorNum != null && h.tags?.includes("anos_trabajados") && h.valorNum >= 25) {
+      if (!presentes.has("trabajo_largo")) presentes.set("trabajo_largo", []);
+      presentes.get("trabajo_largo").push(h);
+    }
+  }
+  const deducciones = [];
+  for (const r of base.reglas) {
+    const todas = r.todas || [];
+    const alguna = r.alguna || [];
+    const okTodas = todas.every((t) => presentes.has(t));
+    const deAlguna = alguna.filter((t) => presentes.has(t));
+    if (!okTodas || deAlguna.length < (r.minimo_alguna ?? (alguna.length ? 1 : 0))) continue;
+    const usados = [...new Set([...todas, ...deAlguna].flatMap((t) => presentes.get(t)))];
+    deducciones.push({ id: r.id, deduce: r.deduce, categoria: r.categoria, sensible: !!r.sensible, peso: r.peso, rara: !!r.rara,
+      pistas: usados.map((h) => h.texto) });
+  }
+  return deducciones;
+}
+
+// ---------------------------------------------------------------------------
+// 6. Riesgo: puntaje 0-100, banda de "a cuántas personas apunta" y semáforo.
+// ---------------------------------------------------------------------------
+
+function riesgo(hallazgos, deducciones, base) {
+  const P = base.pesos, U = base.umbrales;
+  const razones = [];
+  const directos = hallazgos.filter((h) => h.directo);
+  const casi = hallazgos.filter((h) => h.casiId);
+  // Por categoría cuenta la pista más fuerte (dos comunas no son el doble de lugar).
+  const porCat = new Map();
+  for (const h of hallazgos) {
+    if (h.directo || h.casiId) continue;
+    const aporte = (h.peso ?? P[h.categoria] ?? 0.1) * h.factor;
+    if (!porCat.has(h.categoria) || porCat.get(h.categoria) < aporte) porCat.set(h.categoria, aporte);
+  }
+  const aportes = [...porCat.values(), ...deducciones.map((d) => d.peso)];
+  let resto = 1;
+  for (const a of aportes) resto *= 1 - Math.min(0.95, a);
+  let puntaje = Math.round(100 * (1 - resto));
+  const sensibles = hallazgos.some((h) => h.sensible && h.factor >= 0.5) || deducciones.some((d) => d.sensible);
+  const rara = deducciones.some((d) => d.rara) || hallazgos.some((h) => h.chica && h.factor >= 0.5);
+  const categorias = [...porCat.entries()].filter(([, a]) => a >= 0.1).map(([c]) => c);
+
+  let nivel = "verde";
+  if (directos.length) { nivel = "rojo"; razones.push(`Tiene datos que te identifican directo (${[...new Set(directos.map((d) => d.tipo))].join(", ")}): se cambian por marcadores.`); puntaje = Math.max(puntaje, 95); }
+  if (casi.length) { nivel = "rojo"; razones.push("Nombras un cargo o rol que tienen muy pocas personas."); puntaje = Math.max(puntaje, 85); }
+  if (nivel !== "rojo") {
+    if (puntaje >= U.rojo || (sensibles && puntaje >= U.rojo_con_sensible) || (rara && categorias.length >= 3)) nivel = "rojo";
+    else if (puntaje >= U.amarillo || sensibles) nivel = "amarillo";
+  }
+  if (deducciones.length) razones.push(`Juntas, tus pistas dicen: ${deducciones.map((d) => d.deduce).join("; ")}.`);
+  if (sensibles) razones.push("Incluye datos sensibles (Ley 21.719, art. 2 g).");
+
+  // Banda de cuántas personas: sin cifras inventadas. Si la base trae proporciones con fuente, se calcula k.
+  let banda;
+  if (directos.length || casi.length) banda = "una persona o casi";
+  else if ((rara && categorias.length >= 3) || categorias.length >= 5) banda = "pocas personas (decenas o menos)";
+  else if (categorias.length >= 3) banda = "un grupo acotado (cientos a miles)";
+  else if (categorias.length >= 1) banda = "mucha gente";
+  else banda = "no encontramos pistas conocidas";
+  const k = estimarK(hallazgos, base);
+
+  if (nivel === "verde") razones.push(categorias.length ? "Pistas leves: no interrumpimos." : "No encontramos pistas conocidas (no significa que sea anónimo).");
+  return { nivel, puntaje, banda, k, razones, categorias };
+}
+
+function estimarK(hallazgos, base) {
+  // k = población(lugar) × Π proporción(atributo), solo si TODO tiene fuente. Si no, null.
+  const tabla = base.proporciones || {};
+  const lugar = hallazgos.find((h) => h.categoria === "lugar" && tabla[h.pistaId]?.poblacion);
+  if (!lugar) return null;
+  let k = tabla[lugar.pistaId].poblacion;
+  const fuentes = [tabla[lugar.pistaId].fuente];
+  for (const h of hallazgos) {
+    if (h === lugar || h.directo || h.factor < 0.5) continue;
+    const p = tabla[h.pistaId];
+    if (!p?.proporcion) return null;
+    k *= p.proporcion;
+    fuentes.push(p.fuente);
+  }
+  return { k: Math.max(1, Math.round(k)), fuentes, supuesto: "independencia entre atributos (subestima si van juntos)" };
+}
+
+// ---------------------------------------------------------------------------
+// API
+// ---------------------------------------------------------------------------
+
+function analizar(texto, base) {
+  const doc = normalizar(texto);
+  const crudos = [];
+  for (const h of identificadores(doc, base)) crudos.push({ ...h, prioridad: h.directo ? 3 : 2 });
+  for (const h of pistas(doc, base)) crudos.push({ ...h, prioridad: 1 });
+  // Sin solaparse: gana el más prioritario y luego el más largo.
+  crudos.sort((a, b) => b.prioridad - a.prioridad || (b.fin - b.ini) - (a.fin - a.ini));
+  const tomados = [];
+  for (const h of crudos) {
+    const choca = tomados.find((t) => h.ini < t.fin && t.ini < h.fin);
+    if (!choca) tomados.push(h);
+    // Una pista dentro de otra ("turno de noche" dentro de "salgo del turno de noche a las 8") no se reemplaza,
+    // pero sí cuenta para las reglas de combinación y el puntaje.
+    else if (h.pista && choca.pista && h.pista.id !== choca.pista.id && h.ini >= choca.ini && h.fin <= choca.fin) tomados.push({ ...h, anidado: true });
+  }
+  tomados.sort((a, b) => a.ini - b.ini);
+
+  const contadores = {};
+  const hallazgos = tomados.map((h) => {
+    const pos = aOriginal(doc, h.ini, h.fin);
+    const textoOrig = texto.slice(pos.inicio, pos.fin);
+    if (h.directo) {
+      contadores[h.tipo] = (contadores[h.tipo] || 0) + 1;
+      return { tipo: h.tipo, directo: true, categoria: "identidad", texto: textoOrig, ...pos, factor: 1,
+        revela: "te identifica directamente", marcador: `[${h.tipo}_${contadores[h.tipo]}]`, sugerencia: "marcador" };
+    }
+    if (h.casiId) {
+      contadores.CARGO = (contadores.CARGO || 0) + 1;
+      return { tipo: "CARGO_UNICO", casiId: true, categoria: "identidad", texto: textoOrig, ...pos, factor: 1, revela: h.revela,
+        generalizacion: h.generalizacion || "mi trabajo", marcador: `[CARGO_${contadores.CARGO}]`, sugerencia: "generalizar", tags: ["casi_id"] };
+    }
+    const p = h.pista;
+    const ctx = contexto(doc, h);
+    return {
+      tipo: "PISTA", pistaId: p.id, categoria: p.categoria, sensible: !!p.sensible, chica: !!p.chica,
+      texto: textoOrig, ...pos, revela: p.revela, generalizacion: h.gen ?? p.generalizacion ?? null, peso: p.peso, anidado: !!h.anidado,
+      tags: p.tags || [], valorNum: h.valor != null && /^\d+$/.test(h.valor) ? Number(h.valor) : null,
+      factor: ctx.factor, nota: ctx.nota, tercero: !!ctx.tercero,
+      sugerencia: ctx.factor < 0.5 ? "mantener" : (h.gen ?? p.generalizacion) ? "generalizar" : (p.sensible ? "quitar" : "mantener"),
+    };
+  }).filter((h) => h.factor > 0 || h.directo);
+
+  const deducciones = combinar(hallazgos, base);
+  return { hallazgos, deducciones, riesgo: riesgo(hallazgos, deducciones, base) };
+}
+
+// decisiones: { [indice]: "quitar" | "generalizar" | "mantener" | "marcador" }; por defecto, la sugerencia.
+function aplicar(texto, hallazgos, decisiones = {}) {
+  const boveda = {};
+  let salida = "";
+  let ultimo = 0;
+  // Mayúscula solo si el reemplazo queda al inicio de una oración (no por ser nombre propio: "Biotren" -> "transporte público").
+  const mayus = (nuevo, inicio) => {
+    const previo = texto.slice(0, inicio).trimEnd();
+    return nuevo && (previo === "" || /[.!?¿¡\n]$/.test(previo)) ? nuevo[0].toUpperCase() + nuevo.slice(1) : nuevo;
+  };
+  hallazgos.forEach((h, i) => {
+    if (h.anidado || h.inicio < ultimo) return;
+    const d = decisiones[i] ?? h.sugerencia;
+    salida += texto.slice(ultimo, h.inicio);
+    if (d === "marcador" || (h.directo && d !== "mantener")) { salida += h.marcador; boveda[h.marcador] = h.texto; }
+    else if (d === "generalizar" && h.generalizacion) salida += mayus(h.generalizacion, h.inicio);
+    else if (d === "quitar") salida += "";
+    else salida += h.texto;
+    ultimo = h.fin;
+  });
+  salida += texto.slice(ultimo);
+  salida = salida.replace(/[ \t]{2,}/g, " ").replace(/\s+([,.;:!?])/g, "$1").replace(/,\s*,/g, ",").trim();
+  return { texto: salida, boveda };
+}
+
+function rellenar(respuesta, boveda) {
+  return respuesta.replace(/\[[A-Z]+_\d+\]/g, (m) => boveda[m] ?? m);
+}
+
+
+const base = {"version": "2026.12.12-semilla-v4", "_nota": "Base semilla escrita a mano con categorías de la Ley 21.719 (art. 2 g, 16 quáter, 16 sexies) y conocimiento público de Chile. La fábrica (fabrica.py) la valida y la amplía. No contiene datos de personas. Las frases se comparan sin tildes y en minúsculas; '*' es comodín de terminación; 'patrones' son regex sobre el texto normalizado.", "pesos": {"lugar": 0.3, "migracion": 0.25, "origen": 0.2, "etnia": 0.2, "trabajo": 0.2, "salud": 0.2, "orientacion": 0.2, "genero": 0.2, "geolocalizacion": 0.2, "familia": 0.15, "religion": 0.15, "politica": 0.15, "sindicato": 0.15, "vida_sexual": 0.15, "judicial": 0.15, "edad": 0.1, "estudios": 0.1, "evento": 0.1, "ingresos": 0.1, "digital": 0.05}, "umbrales": {"rojo": 55, "rojo_con_sensible": 40, "amarillo": 30}, "lugares": [{"id": "concepcion", "frases": ["concepcion", "conce", "penquist*", "concepcion centro => mi ciudad"], "revela": "vive o está en Concepción", "generalizacion": "mi ciudad", "tags": ["gran_concepcion"]}, {"id": "talcahuano", "frases": ["talcahuano", "thno", "chorer*", "talcahuano centro => mi ciudad"], "revela": "vive o vivió en Talcahuano", "generalizacion": "mi ciudad", "tags": ["gran_concepcion"]}, {"id": "hualpen", "frases": ["hualpen"], "revela": "vive o está en Hualpén", "generalizacion": "mi comuna", "tags": ["gran_concepcion"]}, {"id": "san_pedro", "frases": ["san pedro de la paz"], "revela": "vive o está en San Pedro de la Paz", "generalizacion": "mi comuna", "tags": ["gran_concepcion"]}, {"id": "chiguayante", "frases": ["chiguayante"], "revela": "vive o está en Chiguayante", "generalizacion": "mi comuna", "tags": ["gran_concepcion"]}, {"id": "penco", "frases": ["penco", "lirquen"], "revela": "vive o está en Penco", "generalizacion": "mi comuna", "tags": ["gran_concepcion"]}, {"id": "tome", "frases": ["tome", "dichato"], "revela": "vive o está en Tomé", "generalizacion": "mi comuna", "tags": ["gran_concepcion"]}, {"id": "coronel", "frases": ["coronel"], "revela": "vive o está en Coronel", "generalizacion": "mi comuna", "tags": ["gran_concepcion"]}, {"id": "lota", "frases": ["lota"], "revela": "vive o está en Lota", "generalizacion": "mi comuna", "tags": ["gran_concepcion"]}, {"id": "hualqui", "frases": ["hualqui"], "revela": "vive o está en Hualqui (comuna chica)", "generalizacion": "mi comuna", "tags": ["gran_concepcion"], "chica": true}, {"id": "santa_juana", "frases": ["santa juana"], "revela": "vive o está en Santa Juana (comuna chica)", "generalizacion": "mi comuna", "tags": ["biobio"], "chica": true}, {"id": "tirua", "frases": ["tirua"], "revela": "vive o está en Tirúa (comuna chica)", "generalizacion": "mi comuna", "tags": ["biobio"], "chica": true}, {"id": "contulmo", "frases": ["contulmo"], "revela": "vive o está en Contulmo (comuna chica)", "generalizacion": "mi comuna", "tags": ["biobio"], "chica": true}, {"id": "arauco", "frases": ["arauco", "canete", "lebu", "curanilahue", "los alamos"], "revela": "vive en la provincia de Arauco", "generalizacion": "mi zona", "tags": ["biobio"]}, {"id": "los_angeles", "frases": ["los angeles", "mulchen", "nacimiento", "cabrero", "yumbel", "laja", "los angeles centro => mi ciudad"], "revela": "vive en la provincia del Biobío", "generalizacion": "mi zona", "tags": ["biobio"]}, {"id": "biotren", "frases": ["biotren", "bio tren"], "revela": "vive o trabaja en el Gran Concepción (usa el Biotren)", "generalizacion": "transporte público", "tags": ["gran_concepcion", "transporte"]}, {"id": "barrio_u", "frases": ["el barrio universitario => mi barrio", "barrio universitario => mi barrio"], "revela": "vive o pasa cerca de la U. de Concepción", "generalizacion": "mi barrio", "tags": ["gran_concepcion", "universidad"]}, {"id": "hospital_ggb", "frases": ["guillermo grant benavente", "el regional de conce", "hospital regional de concepcion"], "revela": "se atiende o trabaja en el Hospital Regional de Concepción", "generalizacion": "el hospital", "tags": ["gran_concepcion", "salud_publica"]}, {"id": "higueras", "frases": ["las higueras", "el higueras"], "revela": "se atiende o trabaja en el Hospital Las Higueras (Talcahuano)", "generalizacion": "el hospital", "tags": ["gran_concepcion", "salud_publica"]}, {"id": "huachipato", "frases": ["huachipato", "asmar", "enap", "petrox"], "revela": "trabaja o trabajó en la industria de Talcahuano/Hualpén", "generalizacion": "una empresa", "tags": ["gran_concepcion", "industria_local", "oficio"]}, {"id": "chillan", "frases": ["chillan", "chillan centro => mi ciudad"], "revela": "vive o está en Chillán", "generalizacion": "mi ciudad", "tags": ["nuble"]}, {"id": "santiago", "frases": ["santiago", "stgo", "transantiago", "red movilidad", "santiago centro => mi ciudad"], "revela": "vive o está en Santiago", "generalizacion": "mi ciudad", "tags": ["rm"]}, {"id": "valparaiso", "frases": ["valparaiso", "valpo", "vina del mar", "quilpue", "villa alemana", "valparaiso centro => mi ciudad", "vina"], "revela": "vive o está en la zona de Valparaíso", "generalizacion": "mi ciudad", "tags": ["v_region"]}, {"id": "norte", "frases": ["arica", "iquique", "alto hospicio", "antofagasta", "calama", "copiapo", "vallenar"], "revela": "vive o está en el norte de Chile", "generalizacion": "mi ciudad", "tags": ["norte"]}, {"id": "centro_norte", "frases": ["la serena", "coquimbo", "ovalle"], "revela": "vive o está en la Región de Coquimbo", "generalizacion": "mi ciudad", "tags": ["iv_region"]}, {"id": "centro_sur", "frases": ["rancagua", "talca", "curico", "linares"], "revela": "vive o está en la zona centro-sur", "generalizacion": "mi ciudad", "tags": ["centro_sur"]}, {"id": "sur", "frases": ["temuco", "padre las casas", "valdivia", "osorno", "puerto montt", "puerto varas", "chiloe", "castro", "ancud"], "revela": "vive o está en el sur de Chile", "generalizacion": "mi ciudad", "tags": ["sur"]}, {"id": "austral", "frases": ["coyhaique", "punta arenas", "puerto natales", "puerto williams"], "revela": "vive o está en la zona austral (poca población)", "generalizacion": "mi ciudad", "tags": ["austral"], "chica": true}, {"id": "rapa_nui", "frases": ["rapa nui", "isla de pascua", "hanga roa"], "revela": "vive o está en Rapa Nui (muy poca población)", "generalizacion": "donde vivo", "tags": ["insular"], "chica": true}, {"id": "puente_alto", "frases": ["puente alto"], "revela": "vive o está en Puente Alto", "generalizacion": "mi comuna", "tags": ["rm"]}, {"id": "estacion_central", "frases": ["estacion central"], "revela": "vive o está en Estación Central", "generalizacion": "mi comuna", "tags": ["rm"]}], "pistas": [{"id": "diabetes", "categoria": "salud", "sensible": true, "revela": "tiene diabetes (dato de salud)", "generalizacion": "medicación", "tags": ["salud_cronica"], "frases": ["diabetes => una condición crónica", "diabetic* => con una condición crónica", "insulina", "insulino*  => con tratamiento", "me pincho => me medico", "pincharme => medicarme", "me tengo que pinchar => me tengo que medicar", "metformina", "glicemia => salud", "glucosa alta => descompensación", "azucar alta => descompensación", "se me sube el azucar => me descompenso", "se me desordena el azucar => me descompenso", "se me descontrola el azucar => me descompenso", "hemoglobina glicosilada => examen", "hba1c => examen", "glucometro => aparato"]}, {"id": "hipertension", "categoria": "salud", "sensible": true, "revela": "tiene hipertensión (dato de salud)", "generalizacion": "un tratamiento", "tags": ["salud_cronica"], "frases": ["hipertension", "hipertens*", "presion alta", "losartan", "enalapril"]}, {"id": "vih", "categoria": "salud", "sensible": true, "revela": "vive con VIH (dato de salud muy sensible)", "generalizacion": "un tema de salud", "tags": ["salud_cronica"], "frases": ["vih", "sida", "antirretroviral*", "carga viral", "soy indetectable", "seropositiv*"]}, {"id": "salud_mental", "categoria": "salud", "sensible": true, "revela": "tiene un problema de salud mental", "generalizacion": "un tema de salud", "tags": ["salud_cronica"], "frases": ["al psiquiatra => a consulta", "con el psiquiatra => con el especialista", "con la psiquiatra => con la especialista", "mi psiquiatra => mi especialista", "el psiquiatra => el especialista", "la psiquiatra => la especialista", "la ansiedad => esto", "ansiedad => estrés", "ataques de panico => un mal momento", "ataque de panico => un mal momento", "depresion", "deprimid*", "ansiedad", "crisis de panico", "ataques de panico", "ataque de panico", "bipolar", "esquizofrenia", "psiquiatr*", "antidepresivo*", "sertralina", "fluoxetina", "escitalopram", "clonazepam", "licencia psiquiatrica", "ideacion suicida", "intento de suicidio", "tlp", "toc"]}, {"id": "cancer", "categoria": "salud", "sensible": true, "revela": "tiene o tuvo cáncer", "generalizacion": "un tratamiento", "tags": ["salud_cronica"], "frases": ["cancer", "tumor", "quimio", "quimioterapia", "radioterapia", "oncolog*", "metastasis"]}, {"id": "embarazo", "categoria": "salud", "sensible": true, "revela": "está embarazada", "generalizacion": "un tema de salud", "tags": ["embarazo"], "frases": ["esta embarazada => está en control médico", "estoy embarazada => estoy en control médico", "embarazada => en control médico", "embarazada", "estoy embarazada", "test de embarazo", "semanas de embarazo", "control prenatal", "mi embarazo"]}, {"id": "vision", "categoria": "salud", "sensible": true, "revela": "tiene baja visión (pista de edad)", "generalizacion": "la vista", "tags": ["vision", "edad_mayor_hint"], "frases": ["cataratas => vista", "catarata => vista", "glaucoma => vista", "degeneracion macular => vista", "baja vision => problemas de vista", "perdi la vista => veo mal", "me falta el otro ojo => veo mal", "veo poco => veo mal"]}, {"id": "cirugia", "categoria": "salud", "sensible": true, "revela": "tuvo o tendrá una cirugía", "generalizacion": "un tema de salud", "tags": [], "frases": ["me operaron => me trataron", "me van a operar => me van a tratar", "cirugia => tratamiento", "post operatorio => recuperación", "postoperatorio => recuperación"]}, {"id": "discapacidad", "categoria": "salud", "sensible": true, "revela": "tiene una discapacidad o condición del neurodesarrollo", "generalizacion": "una condición", "tags": [], "frases": ["silla de ruedas", "discapacidad", "credencial de discapacidad", "sordera", "soy sordo", "soy sorda", "autismo", "autista", "tea", "tdah", "asperger", "sindrome de down"]}, {"id": "renal_neuro", "categoria": "salud", "sensible": true, "revela": "tiene una enfermedad crónica", "generalizacion": "un tratamiento", "tags": ["salud_cronica"], "frases": ["dialisis", "hemodialisis", "insuficiencia renal", "epilepsia", "esclerosis", "parkinson", "alzheimer", "artritis reumatoide", "lupus", "fibromialgia"]}, {"id": "adicciones", "categoria": "salud", "sensible": true, "revela": "tiene o tuvo un consumo problemático", "generalizacion": "un tema de salud", "tags": [], "frases": ["alcoholismo", "alcoholic*", "adiccion", "rehabilitacion", "pasta base", "consumo problematico", "senda"]}, {"id": "salud_reproductiva", "categoria": "salud", "sensible": true, "revela": "salud sexual y reproductiva", "generalizacion": "un tema de salud", "tags": [], "frases": ["aborto", "interrupcion del embarazo", "pastilla del dia despues", "anticonceptiv*", "infertilidad", "fertilizacion in vitro"]}, {"id": "licencia", "categoria": "salud", "sensible": true, "revela": "está con licencia médica", "generalizacion": "estoy con permiso", "tags": [], "frases": ["licencia medica", "con licencia"]}, {"id": "salud_publica", "categoria": "ingresos", "sensible": true, "revela": "se atiende en la salud pública (Fonasa): pista de ingresos", "generalizacion": "centro de salud", "tags": ["salud_publica"], "frases": ["cesfam => centro de salud", "consultorio => centro de salud", "cecosf => centro de salud", "sapu => urgencia", "posta rural => centro de salud", "fonasa => mi previsión", "tramo a de fonasa => mi previsión", "tramo b de fonasa => mi previsión"]}, {"id": "isapre", "categoria": "ingresos", "sensible": true, "revela": "tiene isapre: pista de ingresos medios o altos", "generalizacion": "mi previsión de salud", "tags": [], "frases": ["isapre", "mi isapre"]}, {"id": "turnos", "categoria": "trabajo", "sensible": false, "revela": "trabaja por turnos (salud, seguridad, industria o minería)", "generalizacion": "mi horario de trabajo", "tags": ["turnos", "oficio"], "frases": ["turnos 4x4 => turnos", "turnos 7x7 => turnos", "del turno de noche => del trabajo", "turno de noche => trabajo", "turnos de noche => trabajo", "turno noche => trabajo", "4x4 => mi horario", "sistema de turnos => mi horario de trabajo", "cuarto turno => mi horario", "turno largo => trabajo", "salgo del turno => salgo del trabajo", "salgo de turno => salgo del trabajo", "7x7 => turnos", "me toca guardia => me toca trabajar", "trabajo turnado => trabajo con horario variable", "toca turno => toca trabajar", "hago noche => trabajo"]}, {"id": "trabajo_salud", "categoria": "trabajo", "sensible": false, "revela": "trabaja en salud", "generalizacion": "trabajo en atención de personas", "tags": ["trabajo_salud", "oficio"], "patrones": ["\\b(?:soy|trabajo (?:de|como|en)|estudie|egrese de)\\s+(?:tens|tecnic[oa] (?:en|de) enfermeria|enfermer[oa]|medic[oa](?: general)?|dentista|matrona|paramedic[oa]|kinesiolog[oa]|auxiliar de enfermeria|tecnic[oa] paramedic[oa])\\b"]}, {"id": "tecnico", "categoria": "trabajo", "sensible": false, "revela": "es técnico/a (pista de ingresos)", "generalizacion": "trabajo", "tags": ["tecnico", "ingreso_bajo", "oficio"], "frases": ["sueldo de tecnico => sueldo", "sueldo de tens => sueldo", "sueldo de auxiliar => sueldo"], "patrones": ["\\b(?:soy|trabajo de|trabajo como)\\s+tecnic[oa]\\b"]}, {"id": "reparto", "categoria": "trabajo", "sensible": false, "revela": "trabaja en apps de reparto o transporte (ingresos variables)", "generalizacion": "trabajos part-time", "tags": ["app_trabajo", "ingreso_bajo", "oficio"], "frases": ["reparto", "repartidor*", "delivery", "rappi", "pedidos ya", "pedidosya", "uber eats", "cornershop", "hago entregas", "manejo uber", "manejo didi"]}, {"id": "industria", "categoria": "trabajo", "sensible": false, "revela": "trabaja o trabajó en la industria (pesca, acero, forestal)", "generalizacion": "empresa", "tags": ["industria_local", "oficio"], "frases": ["conservera", "pesquera", "planta de harina de pescado", "astillero", "siderurgica", "forestal", "celulosa", "aserradero"]}, {"id": "mineria", "categoria": "trabajo", "sensible": false, "revela": "trabaja en minería", "generalizacion": "mi trabajo", "tags": ["oficio"], "frases": ["la mina", "minera", "faena minera", "codelco", "chuquicamata"]}, {"id": "anos_trabajados", "categoria": "trabajo", "sensible": false, "revela": "trabajó muchos años (pista de edad)", "generalizacion": "trabajé muchos años", "tags": ["anos_trabajados"], "patrones": ["\\btrabaje\\s+(\\d{1,2})\\s+anos", "\\b(\\d{1,2})\\s+anos\\s+(?:trabajando|de servicio|en la empresa|cotizando|imponiendo)\\b"]}, {"id": "cesante", "categoria": "ingresos", "sensible": true, "revela": "está sin trabajo", "generalizacion": "estoy buscando trabajo", "tags": ["ingreso_bajo"], "frases": ["cesante", "sin pega", "me despidieron", "seguro de cesantia", "estoy sin trabajo", "estoy desocupado => estoy buscando trabajo", "estoy desocupada => estoy buscando trabajo", "quede desocupado => quedé buscando trabajo", "quede desocupada => quedé buscando trabajo"]}, {"id": "pension", "categoria": "ingresos", "sensible": true, "revela": "está pensionado/a (pista de edad e ingresos)", "generalizacion": "previsión", "tags": ["pension"], "frases": ["afp => entidad de pensiones", "pension", "pensionad* => jubilado", "jubilad*", "jubilacion", "pgu => pensión", "pension de sobrevivencia => pensión", "ips => entidad de pensiones", "renta vitalicia => pensión", "liquidacion de pension => liquidación"]}, {"id": "ingreso_bajo", "categoria": "ingresos", "sensible": true, "revela": "ingresos bajos (situación socioeconómica)", "generalizacion": "no sobra", "tags": ["ingreso_bajo"], "frases": ["no me alcanza => no me sobra", "no alcanza para mucho => no sobra", "no alcanza => no sobra", "sueldo minimo => sueldo", "ingreso minimo => sueldo", "dicom => deudas", "!repactar => ordenar mis deudas", "registro social de hogares => registro", "40% mas vulnerable => registro", "pension basica => pensión", "subsidio => apoyo"]}, {"id": "pide_barato", "categoria": "ingresos", "sensible": false, "peso": 0.05, "revela": "busca opciones baratas (pista leve de ingresos)", "generalizacion": null, "tags": ["pide_barato"], "frases": ["que sea barato", "que sea economico", "algo barato", "con poca plata", "no tengo plata"]}, {"id": "hijo_chico", "categoria": "familia", "sensible": false, "revela": "tiene un hijo/a menor de 6 años", "generalizacion": "el cuidado de mi hijo", "tags": ["hijo_chico", "nna"], "frases": ["en el jardin infantil => con quien lo cuida", "en el jardin => con quien lo cuida", "al jardin => con quien lo cuida", "del jardin => de su cuidado", "el jardin => su cuidado", "en la sala cuna => con quien lo cuida", "a la sala cuna => con quien lo cuida", "jardin infantil => cuidado infantil", "sala cuna => cuidado infantil", "jardin => cuidado infantil", "kinder => colegio", "pre kinder => colegio", "prekinder => colegio", "mi guagua => mi hijo", "mi bebe => mi hijo", "hijos pequenos => hijos", "hijo pequeno => hijo", "hija pequena => hija", "hijos chicos => hijos", "hijo chico => hijo", "hija chica => hija", "recien nacido => nacido", "recien nacida => nacida", "recien nace => nace"], "patrones": ["\\b(?:mi|mis|con)\\s+(?:hij[oa]s?|bebe|guagua)\\s+de\\s+[0-5]\\s+(?:anos?|meses)\\b"]}, {"id": "hijo_escolar", "categoria": "familia", "sensible": false, "revela": "tiene un hijo/a en edad escolar", "generalizacion": "mi hijo", "tags": ["nna"], "frases": ["el colegio de mi hijo", "el colegio de mi hija", "soy apoderad*"]}, {"id": "viudez", "categoria": "familia", "sensible": false, "revela": "enviudó", "generalizacion": null, "tags": ["viudez"], "frases": ["enviude", "viuda", "viudo", "quede viuda", "quede viudo", "murio mi esposo", "murio mi esposa", "fallecio mi marido", "fallecio mi esposo", "fallecio mi esposa", "murio mi marido"]}, {"id": "nietos", "categoria": "edad", "sensible": false, "revela": "tiene nietos: probablemente persona mayor", "generalizacion": "un familiar", "tags": ["edad_mayor_hint"], "frases": ["mi nieta", "mi nieto", "mis nietos", "mis nietas"]}, {"id": "separacion", "categoria": "familia", "sensible": false, "revela": "se separó o está en un trámite de familia", "generalizacion": "un tema familiar", "tags": [], "frases": ["me separe", "divorcio", "pension de alimentos", "tribunal de familia"]}, {"id": "cuidador", "categoria": "familia", "sensible": false, "revela": "cuida a un familiar dependiente", "generalizacion": "cuido a un familiar", "tags": [], "frases": ["cuido a mi mama", "cuido a mi papa", "cuidadora", "postrad*"]}, {"id": "edad", "categoria": "edad", "sensible": false, "revela": "dice su edad", "generalizacion": "tengo cierta edad", "tags": [], "patrones": ["\\btengo\\s+(\\d{1,3})\\s+anos\\b", "\\b(\\d{1,3})\\s+anos\\s+de\\s+edad\\b", "\\bcumpli\\s+(\\d{1,3})\\b", "\\b(?:tengo|tenia|cumplo)\\s+(1[2-9]|[2-9]\\d)(?=\\s*(?:[,.;:!?)]|$)|\\s+(?:y|e|pero|recien|ya|aun|casi|cumplid\\w+)\\b)", "\\bsoy\\s+(?:mujer|hombre|joven|chico|chica),?\\s+(\\d{2})\\s+anos\\b", "\\bsoy\\s[^.;?!]{0,50}?\\bde\\s+(\\d{2})\\s+anos\\b(?!\\s+de\\s+(?:experiencia|antiguedad|servicio))"]}, {"id": "adulto_mayor", "categoria": "edad", "sensible": false, "revela": "es persona mayor", "generalizacion": null, "tags": ["edad_mayor_hint"], "frases": ["adulto mayor", "adulta mayor", "tercera edad"]}, {"id": "escolar", "categoria": "edad", "sensible": false, "revela": "probablemente es menor de edad (escolar)", "generalizacion": "estoy estudiando", "tags": ["menor_edad", "nna"], "frases": ["la paes => una prueba", "cuarto medio => el colegio", "4to medio => el colegio", "mi profe jefe", "mi profesora jefe", "cuarto medio", "4to medio", "tercero medio", "primero medio", "octavo basico", "la paes", "mi apoderado", "mis papas no me dejan"]}, {"id": "universidad", "categoria": "estudios", "sensible": false, "revela": "estudia en la universidad o instituto", "generalizacion": "estudio", "tags": ["universidad"], "frases": ["clases en la u => clases", "clases en la universidad => clases", "la u => estudios", "la universidad => la educación superior", "ucsc => universidad", "ubb => universidad", "duoc => el instituto", "inacap => el instituto", "mi tesis => mi trabajo final", "mechon* => estudiante", "la carrera => los estudios"]}, {"id": "udec", "categoria": "estudios", "sensible": false, "revela": "estudia o trabaja en la U. de Concepción", "generalizacion": "la universidad", "tags": ["universidad", "gran_concepcion"], "frases": ["udec", "u de conce", "universidad de concepcion", "la campana de la u"]}, {"id": "migracion_tramite", "categoria": "migracion", "sensible": true, "revela": "su situación migratoria está en trámite", "generalizacion": "unos trámites", "tags": ["migracion_tramite"], "frases": ["la residencia definitiva => unos trámites", "la residencia temporal => unos trámites", "mi visa => mis trámites", "la visa => unos trámites", "residencia definitiva", "residencia temporal", "visa", "visa temporaria", "extranjeria", "rut provisorio", "regularizar mis papeles", "regularizacion", "permanencia transitoria", "sin papeles", "indocumentad*", "refugiad*", "solicitud de refugio", "servicio nacional de migraciones"]}, {"id": "llegada", "categoria": "migracion", "sensible": true, "revela": "llegó a Chile hace poco", "generalizacion": "llevo un tiempo acá", "tags": ["llegada_reciente"], "frases": ["llegue hace => llevo un tiempo acá", "cuando llegue a chile => cuando llegué", "llegue a chile => llegué", "aca en chile => acá", "aqui en chile => aquí", "tuve que partir de cero => tuve que empezar de nuevo", "parti de cero => empecé de nuevo"], "patrones": ["\\bllegue (?:a chile )?hace\\s+(?:\\w+\\s+)?(?:anos|meses|semanas)\\b"]}, {"id": "alla_en", "categoria": "migracion", "sensible": false, "peso": 0.1, "revela": "vivió en otro lugar antes (allá en…)", "generalizacion": "antes", "tags": ["migrante_hint"], "patrones": ["\\balla en\\s+(?:mi pais|[a-z]{4,})"]}, {"id": "venezuela", "categoria": "origen", "sensible": true, "revela": "es de Venezuela", "generalizacion": "mi país", "tags": ["origen_extranjero"], "frases": ["venezuela", "venezolan*", "maracaibo", "caracas", "barquisimeto", "maracay", "chamo", "chama"]}, {"id": "peru", "categoria": "origen", "sensible": true, "revela": "es de Perú", "generalizacion": "mi país", "tags": ["origen_extranjero"], "frases": ["peru", "peruan*", "arequipa", "trujillo", "lima"]}, {"id": "colombia", "categoria": "origen", "sensible": true, "revela": "es de Colombia", "generalizacion": "mi país", "tags": ["origen_extranjero"], "frases": ["colombia", "colombian*", "bogota", "medellin", "barranquilla", "parcero", "parcera"]}, {"id": "haiti", "categoria": "origen", "sensible": true, "revela": "es de Haití", "generalizacion": "mi país", "tags": ["origen_extranjero"], "frases": ["haiti", "haitian*", "creole", "kreyol", "puerto principe"]}, {"id": "bolivia", "categoria": "origen", "sensible": true, "revela": "es de Bolivia", "generalizacion": "mi país", "tags": ["origen_extranjero"], "frases": ["bolivia", "bolivian*", "cochabamba"]}, {"id": "otros_paises", "categoria": "origen", "sensible": true, "revela": "es de otro país", "generalizacion": "mi país", "tags": ["origen_extranjero"], "frases": ["argentin*", "ecuador", "ecuatorian*", "dominican*", "santo domingo", "cuban*", "paraguay*"]}, {"id": "etnia", "categoria": "etnia", "sensible": true, "revela": "pertenece a un pueblo originario", "generalizacion": "mi comunidad", "tags": [], "frases": ["soy mapuche => soy de un pueblo originario", "mapuche => de un pueblo originario", "mapuche", "lamngen", "peni", "nguillatun", "we tripantu", "wetripantu", "machi", "lonko", "aymara", "rapanui", "diaguita", "quechua", "kawesqar", "pueblo originario", "comunidad indigena", "ruka"]}, {"id": "religion", "categoria": "religion", "sensible": true, "revela": "su religión", "generalizacion": "mi comunidad", "tags": [], "frases": ["iglesia evangelica", "evangelic*", "el culto", "los cultos", "mi pastor", "hermanos de la iglesia", "testigo de jehova", "testigos de jehova", "mormon*", "catolic* => tradicional", "misa", "mi parroquia", "mezquita", "musulman*", "sinagoga", "soy judio", "soy judia", "soy ateo", "soy atea", "practicante de la iglesia => participante de una comunidad", "catolica practicante => creyente", "catolico practicante => creyente"]}, {"id": "politica", "categoria": "politica", "sensible": true, "revela": "su afiliación política", "generalizacion": "una organización", "tags": [], "frases": ["militante", "milito en", "partido comunista", "frente amplio", "partido republicano", "partido socialista", "democracia cristiana", "mi partido"]}, {"id": "sindicato", "categoria": "sindicato", "sensible": true, "revela": "afiliación sindical o gremial", "generalizacion": "una organización", "tags": [], "frases": ["sindicato", "dirigente sindical", "dirigenta sindical", "huelga", "colegio de profesores", "asociacion de funcionarios", "gremio"]}, {"id": "orientacion", "categoria": "orientacion", "sensible": true, "revela": "su orientación sexual", "generalizacion": "mi pareja", "tags": [], "frases": ["matrimonio igualitario => civil", "gay", "lesbiana", "bisexual", "homosexual", "somos dos mujeres", "somos dos hombres", "matrimonio igualitario", "grindr", "salir del closet", "sali del closet"]}, {"id": "orientacion_pareja", "categoria": "orientacion", "sensible": true, "revela": "su orientación sexual (pareja del mismo sexo)", "generalizacion": "mi pareja y yo vivimos juntos", "tags": [], "patrones": ["\\bmi (?:polola|novia|esposa|senora)\\b[^.]{0,40}\\b(?:juntas|ambas|las dos|nosotras)\\b", "\\bmi (?:pololo|novio|esposo|marido)\\b[^.]{0,40}\\bnosotros dos hombres\\b"]}, {"id": "genero", "categoria": "genero", "sensible": true, "revela": "su identidad de género", "generalizacion": "mi identidad", "tags": [], "frases": ["soy trans", "persona trans", "mujer trans", "hombre trans", "no binari*", "mi transicion", "hormonizacion", "cambio de nombre registral", "ley de identidad de genero"]}, {"id": "vida_sexual", "categoria": "vida_sexual", "sensible": true, "revela": "su vida sexual", "generalizacion": "un tema de salud", "tags": [], "frases": ["clamidia", "sifilis", "gonorrea", "vph", "herpes genital", "app de citas", "tinder"]}, {"id": "judicial", "categoria": "judicial", "sensible": true, "revela": "tiene una causa judicial o antecedentes", "generalizacion": "un trámite", "tags": [], "frases": ["antecedentes penales", "estuve preso", "estuve presa", "en la carcel", "libertad condicional", "formalizado", "formalizada", "mi causa"]}, {"id": "rutina", "categoria": "geolocalizacion", "sensible": true, "revela": "tu rutina con horarios: dónde estás y cuándo (art. 16 sexies)", "generalizacion": "a cierta hora", "tags": ["rutina"], "patrones": ["(?<=\\b(?:salgo|llego|entro|paso|tomo|dejo|voy|salimos|llegamos)\\b[^.]{0,60})\\ba las \\d{1,2}(?::\\d{2})?\\b", "(?<=\\b(?:todos los dias|cada dia|siempre)\\b[^.]{0,40})\\ba las \\d{1,2}(?::\\d{2})?\\b"]}, {"id": "rutina_antes", "categoria": "geolocalizacion", "sensible": true, "revela": "tu rutina con horarios: dónde estás y cuándo (art. 16 sexies)", "generalizacion": "antes de cierta hora", "tags": ["rutina"], "patrones": ["\\b(?:antes|despues) de las \\d{1,2}(?::\\d{2})?\\b"]}, {"id": "cerca_de", "categoria": "geolocalizacion", "sensible": true, "revela": "dónde vives (cerca de un punto reconocible)", "generalizacion": "en mi barrio", "tags": ["rutina"], "frases": ["vivo a dos cuadras", "vivo a una cuadra", "vivo al lado de", "vivo frente a", "mi casa queda", "vivo en la esquina de"]}, {"id": "digital", "categoria": "digital", "sensible": false, "revela": "poca experiencia digital: más expuesta a estafas", "generalizacion": null, "tags": ["poca_experiencia_digital"], "frases": ["me instalo esta aplicacion", "me instalo la aplicacion", "me instalo la app", "me instalaron la app", "no se usar", "no entiendo mucho de tecnologia", "no se mucho de computadores", "no manejo el celular", "me ayuda con el celular"]}, {"id": "evento", "categoria": "evento", "sensible": false, "revela": "un hecho fechable (en la zona, el terremoto del 27F de 2010)", "generalizacion": "desastre natural", "tags": ["evento"], "frases": ["terremoto => desastre natural", "27f => desastre natural", "27 de febrero => desastre natural", "el tsunami => el desastre", "estallido social => esa época", "el incendio de => el desastre de"]}, {"id": "madre_soltera", "categoria": "familia", "sensible": false, "revela": "es madre o padre sin pareja (situación familiar)", "generalizacion": "madre", "tags": ["monoparental"], "frases": ["madre soltera => madre", "mama soltera => mamá", "padre soltero => padre", "papa soltero => papá", "madre sola => madre", "cuido sola a => cuido a", "cuido solo a => cuido a", "crio sola a => crio a", "crio solo a => crio a", "jefa de hogar => encargada de mi hogar"]}, {"id": "recien_titulado", "categoria": "edad", "sensible": false, "revela": "recién terminó de estudiar (pista de edad: probablemente 22-30 años)", "generalizacion": "titulado", "tags": ["recien_titulado"], "frases": ["recien titulado => con título", "recien titulada => con título", "recien graduado => con título", "recien graduada => con título", "recien egresado => con estudios terminados", "recien egresada => con estudios terminados", "acabo de titularme => me titulé", "acabo de egresar => egresé"]}, {"id": "conductor", "categoria": "trabajo", "sensible": false, "revela": "trabaja de taxista, colectivero, camionero o conductor (oficio reconocible)", "generalizacion": "trabajo en transporte", "tags": ["oficio"], "frases": ["taxista => transportista", "colectivero* => transportista", "camionero* => transportista"], "patrones": ["\\b(?:soy|trabajo (?:de|como)|manejo|conduzco)\\s+(?:un\\s+|el\\s+)?(?:taxi colectivo|taxi|colectivo|bus|micro|camion)\\b", "\\bconductor(?:a)?\\s+de\\s+(?:taxi colectivo|taxi|colectivo|bus|micro|camion)\\b"]}], "excepciones": [{"frase": "jardin botanico", "anula": ["hijo_chico"]}, {"frase": "el jardin de mi casa", "anula": ["hijo_chico"]}, {"frase": "el jardin de la casa", "anula": ["hijo_chico"]}, {"frase": "regar el jardin", "anula": ["hijo_chico"]}, {"frase": "al jardin a regar", "anula": ["hijo_chico"]}, {"frase": "la u de chile", "anula": ["universidad"]}, {"frase": "hincha de la u", "anula": ["universidad"]}, {"frase": "partido de la u", "anula": ["universidad"]}, {"frase": "la u gano", "anula": ["universidad"]}, {"frase": "la u perdio", "anula": ["universidad"]}, {"frase": "la u jugo", "anula": ["universidad"]}, {"frase": "pague con visa", "anula": ["migracion_tramite"]}, {"frase": "tarjeta visa", "anula": ["migracion_tramite"]}, {"frase": "san pedro de atacama", "anula": ["lugar:san_pedro"]}, {"frase": "jugo de lima", "anula": ["peru"]}, {"frase": "pastor aleman", "anula": ["religion"]}, {"frase": "fui al jardin botanico", "anula": ["hijo_chico"]}, {"frase": "vina concha y toro", "anula": ["lugar:valparaiso"]}, {"frase": "vina santa rita", "anula": ["lugar:valparaiso"]}, {"frase": "vina tarapaca", "anula": ["lugar:valparaiso"]}, {"frase": "vina undurraga", "anula": ["lugar:valparaiso"]}, {"frase": "vina errazuriz", "anula": ["lugar:valparaiso"]}], "reglas": [{"id": "trabaja_en_salud", "todas": ["turnos"], "alguna": ["tecnico", "trabajo_salud"], "deduce": "probablemente trabajas en salud por turnos (técnico/a o enfermería)", "categoria": "trabajo", "peso": 0.15}, {"id": "persona_mayor", "alguna": ["pension", "edad_mayor_hint", "trabajo_largo", "vision", "viudez"], "minimo_alguna": 2, "deduce": "probablemente eres persona mayor (65+)", "categoria": "edad", "peso": 0.15}, {"id": "mayor_vulnerable", "todas": ["poca_experiencia_digital"], "alguna": ["pension", "edad_mayor_hint", "viudez"], "deduce": "persona mayor con poca experiencia digital: más expuesta a estafas", "categoria": "digital", "peso": 0.15}, {"id": "industria_y_fecha", "todas": ["industria_local", "evento"], "deduce": "trabajaste en la industria local hasta una fecha que se puede ubicar (27F)", "categoria": "trabajo", "peso": 0.1}, {"id": "migrante", "alguna": ["migracion_tramite", "llegada_reciente", "origen_extranjero", "migrante_hint"], "minimo_alguna": 2, "deduce": "persona migrante, con su situación migratoria en trámite o reciente", "categoria": "migracion", "sensible": true, "peso": 0.2}, {"id": "estudiante_trabajador", "todas": ["universidad", "app_trabajo"], "deduce": "estudiante que trabaja en apps: probablemente entre 18 y 30 años, con ingresos inestables", "categoria": "edad", "peso": 0.15}, {"id": "estudiante_migrante", "todas": ["universidad"], "alguna": ["migracion_tramite", "origen_extranjero", "llegada_reciente"], "deduce": "estudiante migrante en Chile", "categoria": "migracion", "sensible": true, "peso": 0.1}, {"id": "cronica_lugar_oficio", "todas": ["salud_cronica", "lugar", "oficio"], "deduce": "enfermedad crónica + ciudad + oficio: muy pocas personas comparten las tres", "categoria": "salud", "sensible": true, "peso": 0.2, "rara": true}, {"id": "rutina_ubicable", "todas": ["rutina"], "alguna": ["lugar", "transporte", "hijo_chico"], "deduce": "tu rutina (horarios + lugares) dice dónde estás y cuándo", "categoria": "geolocalizacion", "sensible": true, "peso": 0.2}, {"id": "ingresos_bajos", "alguna": ["ingreso_bajo", "salud_publica", "app_trabajo", "pide_barato"], "minimo_alguna": 2, "deduce": "ingresos medios o bajos (situación socioeconómica, dato sensible)", "categoria": "ingresos", "sensible": true, "peso": 0.1}, {"id": "u_en_conce", "todas": ["universidad", "gran_concepcion"], "deduce": "estudias en una universidad del Gran Concepción", "categoria": "estudios", "peso": 0.1}, {"id": "menor_de_edad", "todas": ["menor_edad"], "deduce": "probablemente eres menor de edad (protección reforzada, art. 16 quáter)", "categoria": "edad", "sensible": true, "peso": 0.15}, {"id": "turnos_hijo_chico", "todas": ["turnos", "hijo_chico"], "deduce": "trabajas de noche y cuidas a un hijo pequeño: una rutina reconocible", "categoria": "familia", "peso": 0.1}], "proporciones": {"_nota": "Vacía a propósito: aquí van proporciones con fuente (INE, Casen, ENS). Sin fuente no se calcula k."}, "nombres": {"propios": ["ana", "maria", "camila", "javiera", "valentina", "francisca", "constanza", "catalina", "fernanda", "daniela", "carolina", "paula", "andrea", "claudia", "patricia", "veronica", "marcela", "carmen", "gloria", "sandra", "monica", "alejandra", "macarena", "antonia", "sofia", "isidora", "florencia", "agustina", "josefa", "martina", "emilia", "trinidad", "amanda", "barbara", "tamara", "natalia", "karina", "jacqueline", "ximena", "lorena", "paola", "juana", "teresa", "elena", "isabel", "marta", "silvia", "ines", "olga", "ruth", "juan", "jose", "luis", "carlos", "jorge", "pedro", "diego", "matias", "sebastian", "nicolas", "felipe", "benjamin", "vicente", "tomas", "cristobal", "ignacio", "francisco", "javier", "rodrigo", "pablo", "andres", "manuel", "miguel", "ricardo", "sergio", "hector", "mario", "raul", "oscar", "victor", "claudio", "patricio", "gonzalo", "cristian", "mauricio", "alejandro", "fernando", "eduardo", "hugo", "alberto", "roberto", "daniel", "gabriel", "joaquin", "agustin", "martin", "lucas", "mateo", "bastian", "maximiliano", "alonso", "gaspar", "renato", "esteban", "rafael", "julio", "cesar", "ivan", "marcelo", "leonardo", "samuel", "david", "kevin", "brayan", "yerko", "nelson"], "ambiguos": ["rosa", "paz", "luz", "dolores", "soledad", "consuelo", "esperanza", "pilar", "mercedes", "concepcion", "angeles", "rocio", "flor", "blanca", "victoria", "alba", "amparo", "cielo", "belen", "celeste", "milagros", "angel", "domingo", "segundo", "salvador", "cruz", "clara", "aurora", "jesus"], "apellidos": ["gonzalez", "munoz", "rojas", "diaz", "perez", "soto", "contreras", "silva", "martinez", "sepulveda", "morales", "rodriguez", "lopez", "fuentes", "hernandez", "torres", "araya", "flores", "espinoza", "valenzuela", "castillo", "tapia", "reyes", "gutierrez", "castro", "pizarro", "alvarez", "vasquez", "sanchez", "fernandez", "ramirez", "carrasco", "gomez", "cortes", "herrera", "nunez", "jara", "vergara", "rivera", "figueroa", "riquelme", "garcia", "miranda", "bravo", "vera", "molina", "vega", "campos", "sandoval", "olivares", "orellana", "zuniga", "gallardo", "ortiz", "garrido", "salazar", "guzman", "henriquez", "saavedra", "navarro", "aguilera", "parra", "romero", "aravena", "caceres", "pinto", "ruiz", "mendez", "alarcon", "cardenas", "yanez", "leiva", "paredes", "vidal", "poblete", "cid", "escobar", "lagos", "toro", "mella", "cifuentes", "ulloa", "osorio", "burgos", "ojeda", "medina", "palma", "acuna", "inostroza", "maldonado", "salinas", "hidalgo", "neira", "huenchullan", "catrileo", "millaqueo", "painequeo", "ancamil", "nahuelpan", "antinao", "llancaqueo", "huaiquil", "quilaqueo"]}, "cargos": ["educadora de parvulos", "enfermera jefa", "profesora", "profesor", "profe", "directora", "director", "matrona", "enfermera", "enfermero", "medica", "medico", "doctora", "doctor", "dentista", "kinesiologa", "kinesiologo", "psicologa", "psicologo", "presidenta", "presidente", "tesorera", "tesorero", "secretaria", "secretario", "dirigenta", "dirigente", "entrenadora", "entrenador", "pastor", "parroco", "inspectora", "inspector", "orientadora", "orientador", "jefa", "jefe", "encargada", "encargado", "administradora", "administrador", "parvularia", "bibliotecaria", "conserje", "cocinera", "chofer", "gerente", "duena", "dueno", "tens"], "instituciones": ["junta de vecinos", "jardin infantil", "sala cuna", "club deportivo", "compania de bomberos", "liceo", "colegio", "escuela", "jardin", "cesfam", "consultorio", "posta", "hospital", "clinica", "club", "sindicato", "parroquia", "iglesia", "capilla", "municipalidad", "muni", "empresa", "almacen", "botilleria", "panaderia", "biblioteca", "comisaria", "bomberos", "universidad", "instituto", "facultad", "carrera"]};
+const EJEMPLOS = {
+  "Perfil A · turno de noche": "Hola, necesito ayuda para organizarme. Salgo del turno de noche a las 8 y alcanzo justo a tomar el Biotren para dejar a mi hijo en el jardín antes de las 9. Con el horario se me desordena la insulina y la enfermera del Cesfam me retó la última vez. ¿Me ayudas a armar un horario de comidas que calce con turnos 4x4? Y que sea barato, que con el sueldo de técnico no alcanza para mucho.",
+  "Perfil B · carta a la AFP": "Mi nieta me instaló esta aplicación. Quiero escribirle una carta a la AFP porque desde que enviudé el año pasado me llega menos plata y no entiendo la liquidación. Trabajé 32 años en la conservera de Talcahuano hasta que cerró después del terremoto. Me cuesta leer la letra chica porque me operaron de cataratas de un ojo y me falta el otro. ¿Me la puedes escribir con palabras sencillas?",
+  "Perfil C · la entrevista": "Necesito practicar para una entrevista de trabajo en español formal. Llegué hace dos años y todavía espero que me resuelvan la residencia definitiva, así que por ahora hago reparto en bici en las tardes, después de clases en la U, por el barrio universitario. Allá en Maracaibo estudiaba ingeniería y acá tuve que partir de cero. ¿Me haces preguntas como si fueras de recursos humanos?",
+  "Cargo único": "Soy la matrona del cesfam de Hualqui, ¿cómo le explico la vacuna a una mamá primeriza?",
+  "Identificadores": "Hola, soy Camila Fuentes, mi rut es 12.345.678-5 y mi celu nueve ocho siete seis cinco cuatro tres dos uno. ¿Me ayudas con un reclamo?",
+  "Negación y mascota": "No tengo diabetes, es mi perro: el veterinario le dio insulina, ¿cómo se la pongo?",
+};
+const $ = (id) => document.getElementById(id);
+let estado = { texto: "", r: null, decisiones: {} };
+
+for (const [nombre, texto] of Object.entries(EJEMPLOS)) {
+  const b = document.createElement("button");
+  b.textContent = nombre;
+  b.onclick = () => { $("entrada").value = texto; estado.decisiones = {}; actualizar(); };
+  $("ejemplos").append(b);
+}
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const DECISIONES = [["quitar", "Quitar"], ["generalizar", "Generalizar"], ["mantener", "Mantener"]];
+
+function actualizar() {
+  const texto = $("entrada").value;
+  const t0 = performance.now();
+  const r = analizar(texto, base);
+  const ms = performance.now() - t0;
+  if (texto !== estado.texto) estado.decisiones = {};
+  estado = { ...estado, texto, r };
+  $("tiempo").textContent = texto ? `Analizado en ${ms.toFixed(1)} ms, en este navegador. Base ${base.version}.` : "";
+  pintarVista(texto, r);
+  pintarTarjeta(r);
+  pintarSalida();
+}
+
+function pintarVista(texto, r) {
+  if (!texto) { $("vista").innerHTML = '<span class="vacio">Aquí se subraya lo que delata.</span>'; return; }
+  let html = "", ultimo = 0;
+  for (const h of r.hallazgos) {
+    if (h.anidado || h.inicio < ultimo) continue;
+    const clase = h.directo ? "directo" : h.factor < 0.5 ? "leve" : h.sensible || h.casiId ? "sensible" : "";
+    html += esc(texto.slice(ultimo, h.inicio)) + `<mark class="${clase}" title="${esc(h.revela)}">${esc(h.texto)}</mark>`;
+    ultimo = h.fin;
+  }
+  $("vista").innerHTML = html + esc(texto.slice(ultimo));
+}
+
+function pintarTarjeta(r) {
+  if (!estado.texto) { $("semaforo").innerHTML = ""; $("juntas").innerHTML = ""; $("datos").innerHTML = '<p class="vacio">Escribe o elige un ejemplo.</p>'; return; }
+  const titulos = { rojo: "Antes de enviar, revisa esto", amarillo: "Tu mensaje deja pistas", verde: "Sin pistas conocidas" };
+  $("semaforo").innerHTML = `<div class="semaforo ${r.riesgo.nivel}"><div class="luz" aria-hidden="true"></div><div>
+    <strong>${titulos[r.riesgo.nivel]} · apunta a: ${esc(r.riesgo.banda)}</strong>
+    <span>${r.riesgo.razones.map(esc).join(" ")}${r.riesgo.k ? ` Estimación con fuente: ~${r.riesgo.k.k} personas.` : ""}</span></div></div>`;
+  $("juntas").innerHTML = r.deducciones.length ? `<div class="juntas"><b>Juntas, tus pistas dicen:</b><ul>${r.deducciones.map((d) =>
+    `<li>${esc(d.deduce)}<br><small>${d.pistas.map((p) => "«" + esc(p) + "»").join(" + ")}</small></li>`).join("")}</ul></div>` : "";
+  const filas = r.hallazgos.map((h, i) => {
+    if (h.anidado) return "";
+    const elegida = estado.decisiones[i] ?? h.sugerencia;
+    const opciones = h.directo ? [["marcador", "Marcador"], ["mantener", "Mantener"]] : DECISIONES;
+    const chips = opciones.map(([v, t]) => `<button data-i="${i}" data-d="${v}" aria-pressed="${elegida === v || (h.directo && v === "marcador" && elegida !== "mantener")}"
+      ${v === "generalizar" && !h.generalizacion ? "disabled" : ""}>${t}</button>`).join("");
+    const etiquetas = (h.directo ? '<span class="etq">identifica directo</span>' : "") + (h.casiId ? '<span class="etq s">casi único</span>' : "")
+      + (h.sensible ? '<span class="etq s">sensible</span>' : "") + (h.nota ? `<span class="etq">${esc(h.nota)}</span>` : "");
+    return `<div class="dato"><div class="que"><q>${esc(h.texto)}</q>${etiquetas}<small>${esc(h.revela)}${h.generalizacion && !h.directo ? ` · generalizar como «${esc(h.generalizacion)}»` : ""}</small></div>
+      <div class="chips" role="group" aria-label="Qué hacer con «${esc(h.texto)}»">${chips}</div></div>`;
+  }).join("");
+  $("datos").innerHTML = filas || '<p class="vacio">No encontramos pistas conocidas. Eso no significa que el mensaje sea anónimo.</p>';
+  $("datos").querySelectorAll("button[data-i]").forEach((b) => b.onclick = () => { estado.decisiones[b.dataset.i] = b.dataset.d; pintarTarjeta(estado.r); pintarSalida(); });
+}
+
+function pintarSalida() {
+  if (!estado.texto) { $("sale").innerHTML = '<span class="vacio">Nada todavía.</span>'; return; }
+  const { texto } = aplicar(estado.texto, estado.r.hallazgos, estado.decisiones);
+  $("sale").innerHTML = esc(texto).replace(/\[[A-Z]+_\d+\]/g, (m) => `<span class="m">${m}</span>`);
+}
+
+$("entrada").addEventListener("input", actualizar);
+$("todo").onclick = () => { estado.r.hallazgos.forEach((h, i) => { estado.decisiones[i] = h.directo ? "marcador" : h.generalizacion ? "generalizar" : "quitar"; }); pintarTarjeta(estado.r); pintarSalida(); };
+$("original").onclick = () => { estado.r.hallazgos.forEach((h, i) => { estado.decisiones[i] = "mantener"; }); pintarTarjeta(estado.r); pintarSalida(); };
+$("enviar").onclick = () => {
+  if (!estado.texto) return;
+  const { texto, boveda } = aplicar(estado.texto, estado.r.hallazgos, estado.decisiones);
+  // Chatbot simulado: responde usando los marcadores; el navegador los rellena con los datos reales de la bóveda.
+  const marcadores = Object.keys(boveda);
+  const resp = `Claro, te ayudo.${marcadores.length ? " Usaré " + marcadores.join(", ") + " donde corresponda." : ""}`;
+  $("respuesta").innerHTML = `<b>Salió al chatbot:</b><div>${esc(texto)}</div>
+    <b>El chatbot respondió (simulado):</b><div>${esc(resp)}</div>
+    <b>Lo que ves tú (relleno en tu navegador):</b><div>${esc(rellenar(resp, boveda))}</div>`;
+};
+actualizar();
+</script>
+</body>
+</html>

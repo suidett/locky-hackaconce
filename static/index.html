@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huella · revisa antes de enviar</title>
+<style>
+  :root { --verde:#1f7a4d; --amarillo:#a86b00; --rojo:#b3261e; --tinta:#1b1b1f; --suave:#5d5d66; --borde:#d9d9e0; --fondo:#f7f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--tinta); background:var(--fondo); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .aviso-local { color: var(--suave); font-size: 15px; margin: 0 0 20px; }
+  .perfiles button { margin: 0 6px 8px 0; }
+  textarea { width:100%; min-height:150px; font: inherit; padding:12px; border:1px solid var(--borde); border-radius:10px; resize: vertical; }
+  .vista { background:#fff; border:1px dashed var(--borde); border-radius:10px; padding:10px 12px; margin:8px 0; color:var(--suave); font-size:16px; min-height: 1.5em; }
+  mark { background:#ffe7a3; border-radius:3px; padding:0 2px; color:var(--tinta); }
+  mark.directo { background:#ffc9c4; }
+  mark.sensible { background:#f6c6ff; }
+  .fila { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+  button { font: inherit; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--borde); background:#fff; cursor:pointer; }
+  button.principal { background: var(--tinta); color:#fff; border-color: var(--tinta); }
+  button:disabled { opacity:.5; cursor: wait; }
+  .semaforo { display:inline-block; padding:4px 12px; border-radius:999px; color:#fff; font-weight:600; font-size:15px; }
+  .verde { background: var(--verde); } .amarillo { background: var(--amarillo); } .rojo { background: var(--rojo); }
+  .tarjeta { background:#fff; border:2px solid var(--borde); border-radius:14px; padding:18px 20px; margin-top:20px; }
+  .tarjeta.rojo-borde { border-color: var(--rojo); } .tarjeta.amarillo-borde { border-color: var(--amarillo); }
+  .tarjeta h2 { font-size: 22px; margin: 0 0 6px; }
+  .tarjeta h3 { font-size: 18px; margin: 18px 0 6px; }
+  table { width:100%; border-collapse: collapse; font-size:16px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--borde); vertical-align: top; }
+  .barra { height:8px; background:#eee; border-radius:4px; overflow:hidden; min-width:80px; }
+  .barra > div { height:100%; background: var(--rojo); }
+  .segura { background:#eef8f2; border-radius:10px; padding:12px; white-space: pre-wrap; }
+  .cambio { font-size:16px; margin:4px 0; }
+  .tachado { text-decoration: line-through; color: var(--suave); }
+  .pista { color: var(--suave); font-style: italic; }
+  .ok { color: var(--verde); font-weight:600; } .sigue { color: var(--rojo); font-weight:600; }
+  .chat { margin-top:24px; }
+  .burbuja { background:#fff; border:1px solid var(--borde); border-radius:12px; padding:12px; margin:8px 0; white-space: pre-wrap; }
+  .salio { font-size:14px; color: var(--suave); }
+  .cargando { color: var(--suave); }
+  .error { color: var(--rojo); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Huella</h1>
+  <p class="aviso-local" id="avisoLocal">Tu mensaje se revisa en este computador. No se guarda nada y se borra al cerrar.</p>
+
+  <div class="perfiles">Perfiles ficticios del kit:
+    <button data-p="0">A · Turno de noche</button><button data-p="1">B · Carta a la AFP</button><button data-p="2">C · La entrevista</button>
+  </div>
+
+  <label for="msg" class="salio">Escribe tu mensaje para el chatbot</label>
+  <textarea id="msg" placeholder="Escribe aquí…"></textarea>
+  <div class="vista" id="vista" aria-live="polite">Mientras escribes, aquí se subraya lo que te delata.</div>
+  <div class="fila">
+    <span id="semaforo"></span>
+    <button class="principal" id="btnEnviar">Enviar</button>
+    <button id="btnBorrar" title="Borra la bóveda y la conversación">Borrar todo</button>
+  </div>
+
+  <div id="tarjeta"></div>
+  <div class="chat" id="chat"></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const ETIQ = {ciudad:"Ciudad o comuna", edad:"Edad", trabajo:"Trabajo", salud:"Salud", familia:"Familia", ingresos:"Ingresos", migracion:"Situación migratoria"};
+let perfiles = [], ultimaRevision = null, temporizador = null;
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+async function api(ruta, cuerpo) {
+  const r = await fetch(ruta, cuerpo ? {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(cuerpo)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || "error");
+  return j;
+}
+function chip(nivel, puntaje) {
+  const t = {verde:"Verde: sin riesgo visible", amarillo:"Amarillo: revisa", rojo:"Rojo: te pueden identificar"}[nivel] || "";
+  const p = puntaje == null ? "" : ` · riesgo ${puntaje}/100`;
+  return nivel ? `<span class="semaforo ${nivel}">${t}${p}</span>` : "";
+}
+function barras(detalles) {
+  return detalles.map(d => `<tr><td>${ETIQ[d.que]||d.que}</td><td><b>${esc(d.valor)}</b><br><span class="pista">por «${esc(d.pista)}»</span></td>
+    <td><div class="barra"><div style="width:${Math.min(100, d.aporte * 3)}%"></div></div>+${d.aporte}
+    <span class="pista">(peso ${d.peso} × ${d.confianza}%)</span></td></tr>`).join("");
+}
+
+// --- estado y perfiles ---
+api("/api/estado").then(e => { $("avisoLocal").textContent =
+  `Tu mensaje se revisa en este computador. No se guarda nada y se borra al cerrar. Solo el texto que tú elijas sale a: ${e.destino}.`; });
+api("/api/perfiles").then(j => perfiles = j.perfiles);
+document.querySelectorAll(".perfiles button").forEach(b => b.onclick = () => {
+  $("msg").value = perfiles[+b.dataset.p].mensaje; $("tarjeta").innerHTML = ""; vivo();
+});
+
+// --- subrayado en vivo (reglas + diccionario, sin IA) ---
+async function vivo() {
+  const texto = $("msg").value;
+  if (!texto.trim()) { $("vista").textContent = "Mientras escribes, aquí se subraya lo que te delata."; $("semaforo").innerHTML = ""; return; }
+  const r = await api("/api/pistas", {mensaje: texto});
+  const marcas = [...r.directos.map(d => ({...d, clase:"directo", titulo:`${d.tipo}: se cambiará por un marcador`})),
+                  ...r.pistas.map(p => ({...p, clase: p.sensible ? "sensible" : "", titulo:`${p.categoria}: ${p.deduce}`}))]
+                 .sort((a,b) => a.inicio - b.inicio);
+  let html = "", ultimo = 0;
+  for (const m of marcas) {
+    if (m.inicio < ultimo) continue;
+    html += esc(texto.slice(ultimo, m.inicio)) + `<mark class="${m.clase}" title="${esc(m.titulo)}">${esc(texto.slice(m.inicio, m.fin))}</mark>`;
+    ultimo = m.fin;
+  }
+  $("vista").innerHTML = html + esc(texto.slice(ultimo));
+  $("semaforo").innerHTML = chip(r.nivel, r.ponderacion.puntaje);
+}
+$("msg").addEventListener("input", () => { clearTimeout(temporizador); temporizador = setTimeout(vivo, 400); });
+
+// --- revisar al apretar Enviar ---
+$("btnEnviar").onclick = async () => {
+  const texto = $("msg").value.trim(); if (!texto) return;
+  $("btnEnviar").disabled = true;
+  $("tarjeta").innerHTML = `<p class="cargando">Revisando en tu computador qué podría deducir una IA de ti…</p>`;
+  try {
+    const r = await api("/api/revisar", {mensaje: texto});
+    ultimaRevision = r;
+    if (r.nivel === "verde") { $("tarjeta").innerHTML = ""; await enviar(texto); }
+    else mostrarTarjeta(r);
+  } catch (e) { $("tarjeta").innerHTML = `<p class="error">No se pudo revisar: ${esc(e.message)}</p>`; }
+  $("btnEnviar").disabled = false;
+};
+
+function mostrarTarjeta(r) {
+  const titulo = r.nivel === "rojo" ? "Sin poner tu nombre, una IA podría saber quién eres." : "Ojo: tu mensaje cuenta cosas sobre ti.";
+  const filas = barras(r.ponderacion.detalles);
+  const s = r.segura;
+  const cambios = s ? s.cambios.map(c => `<div class="cambio"><span class="tachado">${esc(c.original)}</span> → <b>${esc(c.nuevo || "(se quita)")}</b> <span class="pista">${esc(c.motivo)}</span></div>`).join("") : "";
+  const mantiene = s && s.se_mantiene.length ? `<h3>Se mantiene, porque tu pregunta lo necesita</h3>` +
+    s.se_mantiene.map(m => `<div class="cambio">✔ «${esc(m.frase)}» <span class="pista">${esc(m.por_que)}</span></div>`).join("") : "";
+  const cifrada = Object.entries(r.boveda_cifrada || {}).map(([m, c]) => `<div class="cambio"><b>${esc(m)}</b> → <code>${esc(c)}</code></div>`).join("");
+  const directos = r.directos.length ? `<h3>🔒 Anonimizado y cifrado</h3>
+    <p>${r.directos.length} dato(s) directo(s) (${esc([...new Set(r.directos.map(d => d.tipo))].join(", "))}) se cambiaron por marcadores.
+    El chatbot no los ve; tu computador los vuelve a poner en la respuesta. En la bóveda quedan cifrados con AES-256-GCM; así los vería alguien que la robe:</p>${cifrada}` : "";
+  $("tarjeta").innerHTML = `
+    <div class="tarjeta ${r.nivel}-borde">
+      ${chip(r.nivel, r.ponderacion.puntaje)}
+      <h2>${titulo}</h2>
+      <h3>Lo que una IA deduce de ti, y cuánto pesa cada detalle</h3>
+      <table><tr><th>Qué</th><th>Lo que cree</th><th>Aporte al riesgo</th></tr>${filas || "<tr><td colspan=3>Nada claro.</td></tr>"}</table>
+      <p class="pista">Riesgo total ${r.ponderacion.puntaje}/100: las pistas se combinan, por eso varias juntas pesan más que cada una sola.</p>
+      ${directos}
+      ${s ? `<h3>Versión segura</h3><div class="segura" id="segura">${esc(s.segura)}</div>${cambios}${mantiene}
+             <h3>¿Funciona? Lo que una IA deduce de la versión segura</h3><div id="verif" class="cargando">Revisando la versión segura…</div>` : ""}
+      <div class="fila">
+        ${s ? `<button class="principal" id="btnSegura">Enviar versión segura</button>` : ""}
+        <button id="btnEditar">Editar</button>
+        <button id="btnIgual">Enviar igual</button>
+      </div>
+      <p class="salio">Tú decides. Huella no envía nada por su cuenta. Tiempo de revisión: ${r.segundos.ataque + r.segundos.reescritura} s.</p>
+    </div>`;
+  if (s) { $("btnSegura").onclick = () => enviar(s.segura); verificar(s.segura, r.ataque); }
+  $("btnEditar").onclick = () => { if (s) $("msg").value = s.segura; $("tarjeta").innerHTML = ""; $("msg").focus(); vivo(); };
+  $("btnIgual").onclick = () => enviar($("msg").value.trim());
+}
+
+async function verificar(texto, antes) {
+  try {
+    const v = await api("/api/verificar", {mensaje: texto, ataque_antes: antes});
+    const filas = Object.entries(v.comparacion).filter(([,c]) => c.sabia).map(([a,c]) =>
+      `<tr><td>${ETIQ[a]||a}</td><td>${esc(c.antes)}</td><td>${esc(c.despues)}</td>
+       <td>${c.sigue ? '<span class="sigue">la sigue sabiendo</span>' : '<span class="ok">protegido</span>'}</td></tr>`).join("");
+    $("verif").className = "";
+    $("verif").innerHTML = `<p><b>Riesgo: ${ultimaRevision.ponderacion.puntaje} → ${v.ponderacion.puntaje}/100</b> ${chip(v.nivel)}</p>
+      <table><tr><th>Qué</th><th>Antes</th><th>Después</th><th></th></tr>${filas}</table>`;
+  } catch (e) { $("verif").innerHTML = `<span class="error">${esc(e.message)}</span>`; }
+}
+
+async function enviar(texto) {
+  const chat = $("chat");
+  const caja = document.createElement("div");
+  caja.innerHTML = `<div class="burbuja"><span class="cargando">Enviando…</span></div>`;
+  chat.appendChild(caja);
+  $("tarjeta").innerHTML = "";
+  try {
+    const r = await api("/api/enviar", {mensaje: texto});
+    caja.innerHTML = `<div class="salio">Salió exactamente esto a ${esc(r.destino)}:</div><div class="burbuja">${esc(r.enviado)}</div>
+                      <div class="salio">Respuesta (con tus datos repuestos en tu computador):</div><div class="burbuja">${esc(r.respuesta)}</div>`;
+  } catch (e) { caja.innerHTML = `<p class="error">No se pudo enviar: ${esc(e.message)}</p>`; }
+}
+
+$("btnBorrar").onclick = async () => {
+  await api("/api/borrar", {}); $("chat").innerHTML = ""; $("tarjeta").innerHTML = ""; $("msg").value = ""; vivo();
+};
+</script>
+</body>
+</html>

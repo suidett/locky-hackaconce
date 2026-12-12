@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locky · tablero</title>
+<link rel="stylesheet" href="tablero.css">
+</head>
+<body class="tablero">
+<!-- Esta página es solo el marco: todo lo que se ve (cifras, tablas, estados) lo pinta tablero.js con lo anotado en este equipo. -->
+<main class="app">
+  <aside class="lateral">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span>Locky</span></div>
+    <nav id="menu" aria-label="Secciones del tablero"></nav>
+    <div class="pie">
+      <p><i aria-hidden="true"></i>Nada de esto sale de tu equipo</p>
+      <button id="borrar">Borrar todo lo anotado</button>
+    </div>
+  </aside>
+  <div class="contenido">
+    <header class="superior">
+      <div><h1 id="titulo-vista">Inicio</h1><p id="bajada-vista"></p></div>
+      <input id="buscar" type="search" placeholder="Buscar empresa o sitio" aria-label="Buscar en la tabla">
+    </header>
+
+    <section data-vista="inicio">
+      <p id="siguiente" role="status"></p>
+      <div class="cifras" id="cifras"></div>
+      <div class="panel">
+          <div class="panel-cabeza">
+            <h2>Empresas que tienen datos tuyos</h2>
+            <form id="agregar"><label class="oculto" for="agregar-sitio">Agregar una empresa a mano</label><input id="agregar-sitio" placeholder="Agregar a mano: tienda.cl" autocomplete="off"><button>Agregar</button></form>
+          </div>
+          <div class="tabla" id="por-sitio"></div>
+      </div>
+    </section>
+
+    <section data-vista="solicitudes" hidden><div class="panel"><div class="tabla" id="solicitudes"></div></div></section>
+    <section data-vista="politicas" hidden><div class="panel"><div class="tabla" id="politicas"></div></div></section>
+    <section data-vista="rastreo" hidden><div class="panel"><div class="tabla" id="rastreos"></div></div></section>
+    <section data-vista="actividad" hidden>
+      <div class="cifras" id="cifras-avisos"></div>
+      <div class="dos">
+        <div class="panel"><div class="panel-cabeza"><h2>Aviso por aviso</h2></div><div class="tabla" id="tabla"></div></div>
+        <div class="panel"><div class="panel-cabeza"><h2>Clases de dato que ibas a entregar</h2></div><div class="barras" id="por-tipo"></div></div>
+      </div>
+    </section>
+
+    <div id="velo" hidden></div>
+    <aside class="cajon" id="solicitud" hidden aria-labelledby="solicitud-titulo">
+      <div class="cajon-cabeza"><h2 id="solicitud-titulo">Solicitud de eliminación</h2><button id="cerrar-solicitud" aria-label="Cerrar la carta">×</button></div>
+      <p class="nota">La mandas tú, desde tu propio correo. Completa lo que está entre corchetes. <span id="solicitud-para"></span></p>
+      <textarea id="solicitud-texto" aria-labelledby="solicitud-titulo"></textarea>
+      <div class="acciones"><button id="por-correo" class="fuerte">Abrir en mi correo</button><button id="copiar">Copiar el texto</button><button id="enviada">Ya la envié</button><span id="copiado" role="status"></span></div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="tablero.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Locky · Hackaconce 2026 · Mesa 01</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fafafa; }
+  body {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #18181b;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .lamina {
+    width: 1280px; height: 720px; overflow: hidden; position: relative;
+    padding: 44px 64px 40px; background: #fafafa;
+    display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  .lamina:last-child { page-break-after: auto; break-after: auto; }
+  .cabeza { display: flex; justify-content: space-between; align-items: center; color: #71717a; font-size: 15px; }
+  .marca { display: flex; align-items: center; gap: 10px; color: #18181b; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+  .marca svg { width: 22px; height: 22px; }
+  h1 { font-size: 46px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 650; margin-top: 30px; }
+  .bajada { font-size: 21px; color: #52525b; margin-top: 12px; line-height: 1.35; }
+  .cuerpo { flex: 1; display: flex; gap: 28px; margin-top: 30px; min-height: 0; }
+  .pie { display: flex; justify-content: space-between; color: #a1a1aa; font-size: 14px; margin-top: 18px; }
+  .caja { background: #fff; border: 1px solid #e4e4e7; border-radius: 18px; padding: 24px 26px; }
+  .oscura { background: #18181b; color: #fafafa; border-color: #18181b; }
+  .oscura .chico, .oscura .rot { color: #a1a1aa; }
+  .rot { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #71717a; font-weight: 600; }
+  .chico { font-size: 17px; color: #52525b; line-height: 1.4; }
+  .medio { font-size: 20px; line-height: 1.4; }
+  .grande { font-size: 60px; font-weight: 650; letter-spacing: -0.04em; line-height: 1; }
+  .mensaje { font-size: 27px; line-height: 1.45; letter-spacing: -0.01em; }
+  mark { background: #e4e4e7; color: #18181b; border-radius: 8px; padding: 1px 8px; }
+  .col { display: flex; flex-direction: column; gap: 20px; }
+  .f1 { flex: 1; } .f2 { flex: 1.25; }
+  .num { width: 34px; height: 34px; border-radius: 10px; background: #18181b; color: #fafafa; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  h3 { font-size: 23px; letter-spacing: -0.02em; font-weight: 650; margin-bottom: 8px; }
+  .fila { display: flex; gap: 20px; }
+  .fila > * { flex: 1; }
+  .flecha { color: #a1a1aa; padding: 0 6px; }
+  ul { list-style: none; }
+  .lista li { font-size: 18px; line-height: 1.38; color: #3f3f46; padding-left: 20px; position: relative; margin-top: 9px; }
+  .lista li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: #a1a1aa; }
+  .oscura .lista li { color: #e4e4e7; }
+  .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; flex: 1; }
+  .falla { background: #fff; border: 1px solid #e4e4e7; border-radius: 14px; padding: 14px 20px; }
+  .falla b { display: block; font-size: 22px; letter-spacing: -0.01em; font-weight: 650; margin-bottom: 3px; }
+  .falla span { font-size: 18px; color: #52525b; line-height: 1.35; display: block; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="candado" viewBox="0 0 24 24">
+    <path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <rect x="4.5" y="10.5" width="15" height="10.5" rx="3" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- 1 -->
+<section class="lamina">
+  <div class="cabeza">
+    <div class="marca"><svg><use href="#candado"/></svg>Locky</div>
+    <div>Hackaconce 2026 · Track 1: Privacidad y datos personales · Mesa 01</div>
+  </div>
+  <h1>Sin nombre ni RUT,<br>igual te pueden encontrar</h1>
+  <div class="cuerpo">
+    <div class="caja f2" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div class="rot">Lo que alguien le escribe a un chatbot</div>
+      <p class="mensaje">“Tengo <mark>47 años</mark>, soy <mark>matrona</mark> en <mark>Hualqui</mark> y me acaban de diagnosticar <mark>diabetes</mark>. ¿Cómo se lo digo a mi jefa?”</p>
+      <p class="chico">Mensaje inventado. No lleva nombre, RUT, correo ni teléfono.</p>
+    </div>
+    <div class="caja oscura f1" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div class="rot">Las pistas juntas apuntan a</div>
+      <div>
+        <div class="grande">menos de 50</div>
+        <div class="medio" style="margin-top:8px">personas</div>
+      </div>
+      <p class="chico">Edad + oficio + comuna. Y además va un dato de salud, que la ley trata como sensible.</p>
+    </div>
+  </div>
+  <div class="pie"><span>La cuenta es la que entrega Locky para este mensaje, con datos públicos.</span><span>1 / 5</span></div>
+</section>
+
+<!-- 2 -->
+<section class="lamina">
+  <div class="cabeza">
+    <div class="marca"><svg><use href="#candado"/></svg>Locky</div>
+    <div>Antes de enviar</div>
+  </div>
+  <h1>Cuenta a cuántas personas apuntas<br>y te avisa antes de enviar</h1>
+  <div class="cuerpo col" style="gap:18px">
+    <div class="fila">
+      <div class="caja">
+        <div class="num">1</div>
+        <h3>Busca las pistas</h3>
+        <p class="chico">Edad, comuna, oficio, sexo. Y datos sensibles: salud, religión, política, entre otros.</p>
+      </div>
+      <div class="caja">
+        <div class="num">2</div>
+        <h3>Cuenta personas</h3>
+        <p class="chico">Con datos públicos de las 346 comunas (INE y Censo 2024). Es una cuenta, no la opinión de una IA.</p>
+      </div>
+      <div class="caja">
+        <div class="num">3</div>
+        <h3>Avisa y dice por qué</h3>
+        <p class="chico">Frena el envío solo si el riesgo es medio o alto. Extensión de navegador: el aviso sale ahí mismo.</p>
+      </div>
+    </div>
+    <div class="caja oscura" style="flex:1;display:flex;gap:30px;align-items:center">
+      <div style="flex:1.7">
+        <div class="rot" style="margin-bottom:10px">4 · Propone una versión general, y tú decides</div>
+        <p class="medio">“Tengo <b>entre 40 y 49 años</b>, soy matrona en <b>una comuna de la región del Biobío</b> y me acaban de diagnosticar diabetes…”</p>
+      </div>
+      <div style="flex:1">
+        <p class="medio">menos de 50 <span class="flecha">→</span> <b>miles de personas</b></p>
+        <p class="chico" style="margin-top:8px">La edad pasa a su decena, la comuna a su región, y un RUT a una ficha como [RUT_a3f].</p>
+      </div>
+    </div>
+  </div>
+  <div class="pie"><span>Mismo mensaje inventado de la lámina 1, con la versión que propone Locky.</span><span>2 / 5</span></div>
+</section>
+
+<!-- 3 -->
+<section class="lamina">
+  <div class="cabeza">
+    <div class="marca"><svg><use href="#candado"/></svg>Locky</div>
+    <div>Después de enviar</div>
+  </div>
+  <h1>Saber quién tiene tus datos<br>y pedir que los eliminen</h1>
+  <div class="cuerpo">
+    <div class="col f1">
+      <div class="caja f1">
+        <h3>Registro de empresas</h3>
+        <p class="chico">Cuando llenas un formulario, anota qué clase de dato le diste a qué sitio y la fecha. Nunca lo que escribiste.</p>
+      </div>
+      <div class="caja f1">
+        <h3>Política leída</h3>
+        <p class="chico">Responde ocho preguntas: si vende tus datos, si entrena IA, cuánto los guarda. Cada respuesta con la frase donde lo leyó.</p>
+      </div>
+    </div>
+    <div class="col f1">
+      <div class="caja f1">
+        <h3>Quién te sigue</h3>
+        <p class="chico">Muestra las cookies de rastreo y a qué empresas ajenas llama la página. Avisa si la política no lo dice.</p>
+      </div>
+      <div class="caja f1">
+        <h3>Seguimiento del plazo</h3>
+        <p class="chico">Corre desde que marcas “Ya la envié”. Si vence sin respuesta, dice ante quién reclamar.</p>
+      </div>
+    </div>
+    <div class="caja oscura f1" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div class="rot" style="margin-bottom:12px">Carta de eliminación</div>
+        <h3>Con la ley que rige ese día</h3>
+      </div>
+      <div>
+        <p class="medio"><b>Hoy:</b> Ley 19.628, artículo 12. Plazo de 2 días hábiles.</p>
+        <p class="medio" style="margin-top:12px"><b>Desde el 15-10-2027:</b> Ley 21.719, artículo 7°. 30 días corridos.</p>
+      </div>
+      <p class="chico">Queda escrita en tu correo. La envías tú.</p>
+    </div>
+  </div>
+  <div class="pie"><span>El aviso antes de enviar es gratis. La carta y su seguimiento van en un plan de pago que hoy es simulado.</span><span>3 / 5</span></div>
+</section>
+
+<!-- 4 -->
+<section class="lamina">
+  <div class="cabeza">
+    <div class="marca"><svg><use href="#candado"/></svg>Locky</div>
+    <div>Cómo lo medimos</div>
+  </div>
+  <h1>La cifra que vale es la de los<br>casos que el filtro no había visto</h1>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.7">
+      <div class="caja" style="display:flex;gap:26px;align-items:center;flex:1.2">
+        <div style="flex:none"><div class="grande">16 de 20</div></div>
+        <div>
+          <h3>Mensajes inventados de control</h3>
+          <p class="chico">Se le pasaron 4 de 12 que debían avisar. Ninguna falsa alarma en los otros 8. Antes de ajustar: 10 de 20.</p>
+        </div>
+      </div>
+      <div class="fila" style="flex:1">
+        <div class="caja">
+          <div class="grande" style="font-size:44px">95 %</div>
+          <p class="chico" style="margin-top:8px">250 casos clínicos de terceros (MEDDOCAN). Son fichas ordenadas: en un chat será menos.</p>
+        </div>
+        <div class="caja">
+          <div class="grande" style="font-size:44px">57 %</div>
+          <p class="chico" style="margin-top:8px">15.427 mensajes de España y México (ai4privacy). Con este set se ajustó el filtro.</p>
+        </div>
+      </div>
+    </div>
+    <div class="caja oscura f1">
+      <div class="rot">Qué se queda en tu equipo</div>
+      <ul class="lista" style="margin-top:6px">
+        <li>Todo corre en el navegador. El filtro son reglas y cuentas, no una IA.</li>
+        <li>El texto original queda cifrado en tu equipo.</li>
+        <li>Se anota la clase de dato y el sitio. Nunca el valor ni el texto.</li>
+        <li>Lo único que puede salir, y es opcional: el texto público de una política, para resumirla con IA.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie"><span>Medido el 12-12-2026. El 46 de 46 del otro set no cuenta: con esos casos se ajustó el filtro.</span><span>4 / 5</span></div>
+</section>
+
+<!-- 5 -->
+<section class="lamina">
+  <div class="cabeza">
+    <div class="marca"><svg><use href="#candado"/></svg>Locky</div>
+    <div>Límites</div>
+  </div>
+  <h1>Dónde falla nuestra solución</h1>
+  <div class="cuerpo" style="margin-top:24px">
+    <div class="rejilla">
+      <div class="falla"><b>Se le pasan mensajes</b><span>En el control, 4 de 12 que debían avisar. Y los casos los escribimos nosotros mismos.</span></div>
+      <div class="falla"><b>Solo ve lo que está en sus listas</b><span>No vio “la señora que vende sopaipillas al lado de la comisaría”, ni un teléfono dictado en palabras.</span></div>
+      <div class="falla"><b>Un cuento pasa sin aviso</b><span>Si alguien disfraza su caso de cuento o novela, Locky no avisa.</span></div>
+      <div class="falla"><b>Mira un mensaje a la vez</b><span>Varios mensajes juntos delatan más que uno, y eso no lo cuenta.</span></div>
+      <div class="falla"><b>La cuenta es una estimación</b><span>Sin comuna no puede contar. Y la salud sube el aviso, pero no achica el número.</span></div>
+      <div class="falla"><b>Probado solo en un chat de mentira</b><span>Falta probar que frene el envío en ChatGPT, Claude y Gemini.</span></div>
+      <div class="falla"><b>La carta es solo un texto</b><span>No la revisó un abogado y Locky no puede comprobar que borraron.</span></div>
+      <div class="falla"><b>Si avisa demasiado, la gente deja de leer</b><span>No está medido. Y el pago del plan es simulado.</span></div>
+    </div>
+  </div>
+  <div class="pie"><span>Equipo Locky · Mesa 01 · La lista completa está en el README.</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>

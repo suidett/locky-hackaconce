@@ -1,0 +1,14 @@
+{
+  "name": "locky",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Antes de enviar: avisa cuando lo que le cuentas a un chatbot apunta a ti, aunque no lleve tu nombre.",
+  "scripts": {
+    "test": "node --test pruebas/*.test.mjs",
+    "medir": "node medicion/medir.mjs",
+    "control": "node medicion/medir.mjs control",
+    "externo": "node medicion/externo.mjs",
+    "recorrido": "node pruebas/recorrido.mjs"
+  }
+}

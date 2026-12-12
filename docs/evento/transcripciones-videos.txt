@@ -1,0 +1,63 @@
+=== Video Track 1 - Privacidad (duracion 106.8s)
+[   3.8-   7.8] ¿Le has contado a un chatbot algo que no le contarías a nadie?
+[   7.8-  17.8] No eres el único. Según Cadem, el 28% de los chilenos le ha contado a una inteligencia artificial algo que le da vergüenza contarle a otra persona.
+[  17.8-  21.8] La pregunta es, ¿qué pasa con todo eso que le contamos?
+[  21.8-  24.8] Y no basta con no poner tu nombre o tu root.
+[  24.8-  33.8] En 2024, un estudio mostró que GPT-4 adivinaba la ubicación, los ingresos o el sexo de una persona con un 85% de acierto.
+[  33.8-  37.8] Solo leyendo comentarios, sin un solo dato personal.
+[  37.8-  44.8] Tu comuna, tu trabajo, una enfermedad que mencionas y la inteligencia artificial ya saben mucho de ti.
+[  44.8-  48.8] Y la nueva ley de datos personales recién llega en octubre de 2027.
+[  48.8-  53.8] Por eso, en este track buscamos soluciones que ayuden a las personas a cuidar lo que revelan,
+[  53.8-  59.8] que se den cuenta antes de enviar, que entiendan qué se guarda y que puedan pedir que lo borren.
+[  59.8-  64.8] Ojo, borrar nombres y root no basta, lo que se cuela es el contexto.
+[  64.8-  65.8] Algunas ideas.
+[  65.8-  71.8] Explorar, auditen qué deducen distintos chatbots de tres perfiles ficticios que van en el kit.
+[  71.8-  76.8] Construir, una extensión que lee tu mensaje y te avisa qué revela antes de enviarlo.
+[  76.8-  82.8] Proponer, un protocolo para que una universidad o un sesfam use chatbots sin pedir datos de más.
+[  82.8-  86.8] Y prepárense, porque el jurado les va a preguntar algo así.
+[  86.8-  91.8] Si mi mensaje no tiene mi nombre, pero sí mi comuna y mi trabajo, cómo lo detecta su solución
+[  91.8-  97.8] y cómo me avisa, una regla, nada de datos reales, ni propios, ni ajenos.
+[  97.8-  99.8] ¿Es su track? Anótenlo como favorito.
+[  99.8- 101.8] Nos vemos el sábado.
+
+=== Video general (archivo 0) (duracion 108.1s)
+[   3.7-   7.2] ¡Hola! Si estás viendo esto, ¡ya tiene ese equipo!
+[   7.2-   9.9] Y nos vemos este sábado 12 en la UDB.
+[   9.9-  13.7] Este video es para que el sábado no perdamos ni un minuto explicando.
+[  13.7-  16.5] Ese tiempo es para ustedes y su solución.
+[  16.5-  19.5] El tema, IA segura para las personas.
+[  19.5-  21.3] No buscamos la IA más potente.
+[  21.3-  25.4] Buscamos soluciones que protejan a personas reales, aquí, en Chile.
+[  25.4-  26.8] Son cuatro tracks.
+[  26.8-  28.8] Privacidad y datos personales.
+[  28.8-  30.7] Desinformación y deep fakes.
+[  30.7-  32.5] IA justa e inclusiva.
+[  32.5-  34.7] Y cuidado de personas vulnerables.
+[  34.7-  36.7] Cada uno tiene su propio video.
+[  36.7-  39.5] Su tarea antes del sábado es una sola.
+[  39.5-  41.6] Vean los cuatro videos con su equipo.
+[  41.6-  44.6] Y elijan un track favorito y uno de respaldo.
+[  44.6-  45.4] ¿Por qué?
+[  45.4-  47.3] Porque el sábado, durante la mañana,
+[  47.3-  50.7] habrá unos minutos para elegir track en la web, en mi espacio.
+[  50.7-  53.2] Cada track tiene cupo para cuatro equipos.
+[  53.2-  54.4] Por orden de llegada.
+[  54.4-  56.3] Track lleno, track cerrado.
+[  56.3-  58.5] Además del track, eligen un camino.
+[  58.5-  62.2] Explorar, analizar o auditar una IA que ya existe.
+[  62.2-  64.5] Construir, un prototipo con código.
+[  64.5-  68.7] O proponer, una política o protocolo aplicado a un caso real.
+[  68.7-  70.5] Ningún camino tiene ventaja.
+[  70.5-  73.8] El jurado evalúa impacto, seguridad y ética,
+[  73.8-  76.6] la solución, creatividad y presentación.
+[  76.6-  80.4] Y ojo, reconocer dónde falla su solución no resta.
+[  80.4-  81.2] Suma.
+[  81.2-  84.6] El sábado, lleguen a las ocho y media y sean puntuales.
+[  84.6-  87.2] El día es corto y cada bloque parte a su hora.
+[  87.2-  89.8] Traigan computador, cargador y carnet.
+[  89.8-  92.1] Para entrar, usen el QR de su carnet.
+[  92.1-  94.6] Y adentro sigan las flechas hasta la sala.
+[  94.6-  99.7] Desayunamos, partimos a las nueve y a las tres y veinte de la tarde se cierran las entregas.
+[  99.7- 101.3] Dudas? Discord.
+[ 101.3- 102.7] Nos vemos el sábado.
+

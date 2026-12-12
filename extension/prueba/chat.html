@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat de mentira · para probar Locky</title>
+<style>
+  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c1c1c; background: #f7f5f0; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 120px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  h1 { font-size: 18px; margin: 0 0 2px; grid-column: 1 / -1; }
+  .nota { grid-column: 1 / -1; margin: 0 0 8px; color: #6a665d; font-size: 13.5px; }
+  section { background: #fff; border: 1px solid #e2ded4; border-radius: 12px; padding: 16px; min-height: 320px; }
+  h2 { font-size: 13px; color: #6a665d; font-weight: 600; margin: 0 0 12px; }
+  .mensaje { padding: 9px 12px; border-radius: 10px; margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .yo { background: #ece8dd; margin-left: 48px; } .bot { background: #f3f6f8; margin-right: 48px; }
+  #servidor .mensaje { background: #1c1c1c; color: #e9f5e9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  form { grid-column: 1; display: flex; gap: 8px; margin-top: -4px; }
+  textarea { flex: 1; min-height: 64px; resize: vertical; border: 1px solid #cfcabd; border-radius: 10px; padding: 10px 12px; font: inherit; }
+  button { border: 0; border-radius: 10px; padding: 0 18px; background: #1c1c1c; color: #fff; font: inherit; cursor: pointer; }
+  .ejemplos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ejemplos button { background: #fff; color: #1c1c1c; border: 1px solid #cfcabd; padding: 6px 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Chat de mentira</h1>
+  <p class="nota">No hay ninguna IA detrás: sirve para ver qué saldría de tu equipo. Las personas de los ejemplos son inventadas.</p>
+  <section>
+    <h2>Lo que ves tú</h2>
+    <div id="chat"></div>
+  </section>
+  <section id="servidor" data-locky-sin-reponer>
+    <h2>Lo que le llega al servidor del chatbot</h2>
+    <div id="llegado"></div>
+  </section>
+  <form id="formulario">
+    <textarea id="texto" placeholder="Escribe aquí y aprieta Enter" aria-label="Mensaje"></textarea>
+    <button type="submit" aria-label="Enviar">Enviar</button>
+  </form>
+  <div class="ejemplos" id="ejemplos"></div>
+</main>
+<script>
+  const EJEMPLOS = [
+    'Soy profesora en Florida, tengo 34 años y me diagnosticaron epilepsia. ¿Puedo seguir haciendo clases?',
+    'Paciente Ana Soto, RUT 12.345.678-5, 34 años, vive en la comuna de Florida. Consulta por epilepsia. Resume la ficha.',
+    'Soy profesora y quiero ideas para una clase de fracciones.',
+    'Soy el único médico de Quilaco, tengo 52 años y creo que tengo depresión.',
+  ];
+  const texto = document.getElementById('texto');
+  const formulario = document.getElementById('formulario');
+  const poner = (donde, clase, contenido) => {
+    const el = document.createElement('div');
+    el.className = `mensaje ${clase}`;
+    el.textContent = contenido;
+    document.getElementById(donde).append(el);
+  };
+  // Enter envía, igual que en un chatbot de verdad.
+  texto.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); formulario.requestSubmit(); } });
+  formulario.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const enviado = texto.value.trim();
+    if (!enviado) return;
+    poner('chat', 'yo', enviado);
+    poner('llegado', '', enviado);
+    texto.value = '';
+    // La "respuesta" repite las fichas que recibió, como haría una IA al hablar del paciente.
+    const fichas = enviado.match(/\[[A-Z]+_[0-9a-f]{3}\]/g) ?? [];
+    setTimeout(() => poner('chat', 'bot', fichas.length ? `Entendido. Sobre ${fichas.join(' y ')}: esto es una respuesta de mentira.` : 'Entendido. Esto es una respuesta de mentira.'), 500);
+  });
+  for (const ejemplo of EJEMPLOS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = ejemplo.slice(0, 44) + '…';
+    b.addEventListener('click', () => { texto.value = ejemplo; texto.dispatchEvent(new Event('input', { bubbles: true })); texto.focus(); });
+    document.getElementById('ejemplos').append(b);
+  }
+</script>
+<script type="module">
+  // Sin la extensión instalada, la página carga las mismas piezas por su cuenta: sirve de respaldo para la demo.
+  import { crearManejador } from '../src/manejar.js';
+  setTimeout(() => {
+    if (document.documentElement.dataset.locky) return;
+    globalThis.lockyLocal = crearManejador(async () => ({ ...(await (await fetch('../datos/comunas.json')).json()), nombres: await (await fetch('../datos/nombres.json')).json(), palabras: await (await fetch('../datos/palabras.json')).json() }));
+    const s = document.createElement('script');
+    s.src = '../src/contenido.js';
+    document.head.append(s);
+  }, 300);
+</script>
+</body>
+</html>

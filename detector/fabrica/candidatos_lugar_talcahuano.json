@@ -1,0 +1,77 @@
+{
+ "entrada": "lugar:talcahuano",
+ "revela": "vive o vivió en Talcahuano",
+ "generador": "qwen3.5:9b",
+ "candidatas": [
+  {
+   "frase": "bajamos a thc",
+   "p_jeff": 0.32,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "barrio san carlos",
+   "p_jeff": 0.11,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "cerro de los vientos",
+   "p_jeff": 0.32,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "el puerto me mata",
+   "p_jeff": 0.3,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "hola vecino del sur",
+   "p_jeff": 0.08,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "llueve de maldición",
+   "p_jeff": 0.31,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "no hay donde parcar",
+   "p_jeff": 0.17,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "por el puentecito",
+   "p_jeff": 0.26,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "salida al canal",
+   "p_jeff": 0.37,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "tengo que cruzar",
+   "p_jeff": 0.12,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  }
+ ]
+}

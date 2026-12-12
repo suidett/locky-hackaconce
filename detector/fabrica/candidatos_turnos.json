@@ -1,0 +1,112 @@
+{
+ "entrada": "turnos",
+ "revela": "trabaja por turnos (salud, seguridad, industria o minería)",
+ "generador": "qwen3.5:9b",
+ "candidatas": [
+  {
+   "frase": "cambia cada tanto",
+   "p_jeff": 0.21,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "cambio de dia",
+   "p_jeff": 0.43,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "estoy en mi turno",
+   "p_jeff": 0.48,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "estoy en planta",
+   "p_jeff": 0.28,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "hago noche",
+   "p_jeff": 0.1,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "llego al trabajo",
+   "p_jeff": 0.29,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "me toca guardia",
+   "p_jeff": 0.77,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "no es fijo",
+   "p_jeff": 0.26,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "pase al turno",
+   "p_jeff": 0.55,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "salgo por la tarde",
+   "p_jeff": 0.26,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "salió el cambio",
+   "p_jeff": 0.17,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "termino temprano",
+   "p_jeff": 0.41,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "toca rotacion",
+   "p_jeff": 0.21,
+   "ya_detectada": false,
+   "jeff_elige_propia": false,
+   "sugerencia": "revisar: Jeff duda"
+  },
+  {
+   "frase": "toca turno",
+   "p_jeff": 0.42,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  },
+  {
+   "frase": "trabajo turnado",
+   "p_jeff": 0.73,
+   "ya_detectada": false,
+   "jeff_elige_propia": true,
+   "sugerencia": "agregar"
+  }
+ ]
+}

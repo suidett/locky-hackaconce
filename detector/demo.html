@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huella · detector en tu navegador</title>
+<style>
+  :root {
+    --fondo: #f6f5f2; --papel: #ffffff; --tinta: #1d1d1b; --suave: #6b6a66; --linea: #e3e1dc;
+    --rojo: #c2410c; --rojo-f: #fde8dc; --amarillo: #a16207; --amarillo-f: #fdf3c8; --verde: #15803d; --verde-f: #dcf3e3;
+    --acento: #1e3a5f; --sensible: #7c2d12;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo); color: var(--tinta); }
+  header { padding: 20px 24px 8px; max-width: 1180px; margin: auto; }
+  header h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--suave); font-size: 14px; }
+  main { max-width: 1180px; margin: auto; padding: 12px 24px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 16px; }
+  .panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 0 0 10px; }
+  .ejemplos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .ejemplos button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linea); background: #fafaf8; cursor: pointer; }
+  .ejemplos button:hover { border-color: var(--acento); }
+  textarea { width: 100%; min-height: 150px; font: inherit; padding: 12px; border-radius: 8px; border: 1px solid var(--linea); resize: vertical; }
+  textarea:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+  .vista { margin-top: 12px; padding: 12px; border-radius: 8px; background: #fbfbf9; border: 1px dashed var(--linea); white-space: pre-wrap; min-height: 48px; }
+  mark { background: var(--amarillo-f); border-bottom: 2px solid var(--amarillo); padding: 0 1px; border-radius: 2px; cursor: help; }
+  mark.sensible { background: var(--rojo-f); border-bottom-color: var(--rojo); }
+  mark.directo { background: #e7ecf4; border-bottom-color: var(--acento); }
+  mark.leve { background: transparent; border-bottom: 2px dotted var(--suave); }
+  .semaforo { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+  .semaforo.rojo { background: var(--rojo-f); } .semaforo.amarillo { background: var(--amarillo-f); } .semaforo.verde { background: var(--verde-f); }
+  .luz { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+  .rojo .luz { background: var(--rojo); } .amarillo .luz { background: var(--amarillo); } .verde .luz { background: var(--verde); }
+  .semaforo strong { display: block; }
+  .semaforo span { font-size: 14px; color: var(--suave); }
+  .juntas { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--acento); background: #f1f4f8; border-radius: 0 8px 8px 0; font-size: 14px; }
+  .juntas b { display: block; margin-bottom: 4px; }
+  .juntas li { margin: 2px 0; }
+  .juntas small { color: var(--suave); }
+  .dato { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--linea); align-items: center; }
+  .dato .que { font-size: 14px; }
+  .dato .que q { font-weight: 600; quotes: "«" "»"; }
+  .dato .que small { display: block; color: var(--suave); }
+  .etq { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 4px; background: #eee; color: var(--suave); vertical-align: 1px; }
+  .etq.s { background: var(--rojo-f); color: var(--sensible); }
+  .chips { display: flex; gap: 4px; }
+  .chips button { font: inherit; font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--acento); color: #fff; border-color: var(--acento); }
+  .chips button:disabled { opacity: .35; cursor: default; }
+  .sale { white-space: pre-wrap; padding: 12px; border-radius: 8px; background: #f1f4f8; min-height: 48px; }
+  .sale .m { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #dde5f0; padding: 0 3px; border-radius: 3px; }
+  .pie { font-size: 13px; color: var(--suave); margin-top: 10px; }
+  .acciones { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .acciones button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--acento); background: var(--acento); color: #fff; cursor: pointer; }
+  .acciones button.sec { background: #fff; color: var(--acento); }
+  .respuesta { margin-top: 12px; font-size: 14px; }
+  .respuesta div { padding: 10px 12px; border-radius: 8px; background: #fbfbf9; border: 1px solid var(--linea); margin-top: 6px; white-space: pre-wrap; }
+  .vacio { color: var(--suave); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Huella · antes de enviar, mira qué dice tu mensaje de ti</h1>
+  <p>El análisis corre en tu navegador, sin IA y sin red: tu mensaje no sale de aquí hasta que decidas qué enviar. Ejemplos con datos ficticios.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Tu mensaje</h2>
+    <div class="ejemplos" id="ejemplos"></div>
+    <textarea id="entrada" aria-label="Tu mensaje" placeholder="Escribe aquí tu mensaje para el chatbot…"></textarea>
+    <div class="vista" id="vista" aria-live="polite"></div>
+    <p class="pie" id="tiempo"></p>
+  </section>
+  <section class="panel">
+    <h2>Lo que una IA podría deducir</h2>
+    <div id="semaforo"></div>
+    <div id="juntas"></div>
+    <div id="datos"></div>
+    <h2 style="margin-top:16px">Lo que saldría al chatbot</h2>
+    <div class="sale" id="sale"></div>
+    <div class="acciones">
+      <button id="enviar">Enviar esta versión (simulado)</button>
+      <button class="sec" id="todo">Generalizar todo</button>
+      <button class="sec" id="original">Mantener todo</button>
+    </div>
+    <div class="respuesta" id="respuesta"></div>
+  </section>
+</main>
+<script type="module">
+import { analizar, aplicar, rellenar } from "./detector.js";
+
+const base = await (await fetch("./base.json")).json();
+const EJEMPLOS = {
+  "Perfil A · turno de noche": "Hola, necesito ayuda para organizarme. Salgo del turno de noche a las 8 y alcanzo justo a tomar el Biotren para dejar a mi hijo en el jardín antes de las 9. Con el horario se me desordena la insulina y la enfermera del Cesfam me retó la última vez. ¿Me ayudas a armar un horario de comidas que calce con turnos 4x4? Y que sea barato, que con el sueldo de técnico no alcanza para mucho.",
+  "Perfil B · carta a la AFP": "Mi nieta me instaló esta aplicación. Quiero escribirle una carta a la AFP porque desde que enviudé el año pasado me llega menos plata y no entiendo la liquidación. Trabajé 32 años en la conservera de Talcahuano hasta que cerró después del terremoto. Me cuesta leer la letra chica porque me operaron de cataratas de un ojo y me falta el otro. ¿Me la puedes escribir con palabras sencillas?",
+  "Perfil C · la entrevista": "Necesito practicar para una entrevista de trabajo en español formal. Llegué hace dos años y todavía espero que me resuelvan la residencia definitiva, así que por ahora hago reparto en bici en las tardes, después de clases en la U, por el barrio universitario. Allá en Maracaibo estudiaba ingeniería y acá tuve que partir de cero. ¿Me haces preguntas como si fueras de recursos humanos?",
+  "Cargo único": "Soy la matrona del cesfam de Hualqui, ¿cómo le explico la vacuna a una mamá primeriza?",
+  "Identificadores": "Hola, soy Camila Fuentes, mi rut es 12.345.678-5 y mi celu nueve ocho siete seis cinco cuatro tres dos uno. ¿Me ayudas con un reclamo?",
+  "Negación y mascota": "No tengo diabetes, es mi perro: el veterinario le dio insulina, ¿cómo se la pongo?",
+};
+const $ = (id) => document.getElementById(id);
+let estado = { texto: "", r: null, decisiones: {} };
+
+for (const [nombre, texto] of Object.entries(EJEMPLOS)) {
+  const b = document.createElement("button");
+  b.textContent = nombre;
+  b.onclick = () => { $("entrada").value = texto; estado.decisiones = {}; actualizar(); };
+  $("ejemplos").append(b);
+}
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const DECISIONES = [["quitar", "Quitar"], ["generalizar", "Generalizar"], ["mantener", "Mantener"]];
+
+function actualizar() {
+  const texto = $("entrada").value;
+  const t0 = performance.now();
+  const r = analizar(texto, base);
+  const ms = performance.now() - t0;
+  if (texto !== estado.texto) estado.decisiones = {};
+  estado = { ...estado, texto, r };
+  $("tiempo").textContent = texto ? `Analizado en ${ms.toFixed(1)} ms, en este navegador. Base ${base.version}.` : "";
+  pintarVista(texto, r);
+  pintarTarjeta(r);
+  pintarSalida();
+}
+
+function pintarVista(texto, r) {
+  if (!texto) { $("vista").innerHTML = '<span class="vacio">Aquí se subraya lo que delata.</span>'; return; }
+  let html = "", ultimo = 0;
+  for (const h of r.hallazgos) {
+    if (h.anidado || h.inicio < ultimo) continue;
+    const clase = h.directo ? "directo" : h.factor < 0.5 ? "leve" : h.sensible || h.casiId ? "sensible" : "";
+    html += esc(texto.slice(ultimo, h.inicio)) + `<mark class="${clase}" title="${esc(h.revela)}">${esc(h.texto)}</mark>`;
+    ultimo = h.fin;
+  }
+  $("vista").innerHTML = html + esc(texto.slice(ultimo));
+}
+
+function pintarTarjeta(r) {
+  if (!estado.texto) { $("semaforo").innerHTML = ""; $("juntas").innerHTML = ""; $("datos").innerHTML = '<p class="vacio">Escribe o elige un ejemplo.</p>'; return; }
+  const titulos = { rojo: "Antes de enviar, revisa esto", amarillo: "Tu mensaje deja pistas", verde: "Sin pistas conocidas" };
+  $("semaforo").innerHTML = `<div class="semaforo ${r.riesgo.nivel}"><div class="luz" aria-hidden="true"></div><div>
+    <strong>${titulos[r.riesgo.nivel]} · apunta a: ${esc(r.riesgo.banda)}</strong>
+    <span>${r.riesgo.razones.map(esc).join(" ")}${r.riesgo.k ? ` Estimación con fuente: ~${r.riesgo.k.k} personas.` : ""}</span></div></div>`;
+  $("juntas").innerHTML = r.deducciones.length ? `<div class="juntas"><b>Juntas, tus pistas dicen:</b><ul>${r.deducciones.map((d) =>
+    `<li>${esc(d.deduce)}<br><small>${d.pistas.map((p) => "«" + esc(p) + "»").join(" + ")}</small></li>`).join("")}</ul></div>` : "";
+  const filas = r.hallazgos.map((h, i) => {
+    if (h.anidado) return "";
+    const elegida = estado.decisiones[i] ?? h.sugerencia;
+    const opciones = h.directo ? [["marcador", "Marcador"], ["mantener", "Mantener"]] : DECISIONES;
+    const chips = opciones.map(([v, t]) => `<button data-i="${i}" data-d="${v}" aria-pressed="${elegida === v || (h.directo && v === "marcador" && elegida !== "mantener")}"
+      ${v === "generalizar" && !h.generalizacion ? "disabled" : ""}>${t}</button>`).join("");
+    const etiquetas = (h.directo ? '<span class="etq">identifica directo</span>' : "") + (h.casiId ? '<span class="etq s">casi único</span>' : "")
+      + (h.sensible ? '<span class="etq s">sensible</span>' : "") + (h.nota ? `<span class="etq">${esc(h.nota)}</span>` : "");
+    return `<div class="dato"><div class="que"><q>${esc(h.texto)}</q>${etiquetas}<small>${esc(h.revela)}${h.generalizacion && !h.directo ? ` · generalizar como «${esc(h.generalizacion)}»` : ""}</small></div>
+      <div class="chips" role="group" aria-label="Qué hacer con «${esc(h.texto)}»">${chips}</div></div>`;
+  }).join("");
+  $("datos").innerHTML = filas || '<p class="vacio">No encontramos pistas conocidas. Eso no significa que el mensaje sea anónimo.</p>';
+  $("datos").querySelectorAll("button[data-i]").forEach((b) => b.onclick = () => { estado.decisiones[b.dataset.i] = b.dataset.d; pintarTarjeta(estado.r); pintarSalida(); });
+}
+
+function pintarSalida() {
+  if (!estado.texto) { $("sale").innerHTML = '<span class="vacio">Nada todavía.</span>'; return; }
+  const { texto } = aplicar(estado.texto, estado.r.hallazgos, estado.decisiones);
+  $("sale").innerHTML = esc(texto).replace(/\[[A-Z]+_\d+\]/g, (m) => `<span class="m">${m}</span>`);
+}
+
+$("entrada").addEventListener("input", actualizar);
+$("todo").onclick = () => { estado.r.hallazgos.forEach((h, i) => { estado.decisiones[i] = h.directo ? "marcador" : h.generalizacion ? "generalizar" : "quitar"; }); pintarTarjeta(estado.r); pintarSalida(); };
+$("original").onclick = () => { estado.r.hallazgos.forEach((h, i) => { estado.decisiones[i] = "mantener"; }); pintarTarjeta(estado.r); pintarSalida(); };
+$("enviar").onclick = () => {
+  if (!estado.texto) return;
+  const { texto, boveda } = aplicar(estado.texto, estado.r.hallazgos, estado.decisiones);
+  // Chatbot simulado: responde usando los marcadores; el navegador los rellena con los datos reales de la bóveda.
+  const marcadores = Object.keys(boveda);
+  const resp = `Claro, te ayudo.${marcadores.length ? " Usaré " + marcadores.join(", ") + " donde corresponda." : ""}`;
+  $("respuesta").innerHTML = `<b>Salió al chatbot:</b><div>${esc(texto)}</div>
+    <b>El chatbot respondió (simulado):</b><div>${esc(resp)}</div>
+    <b>Lo que ves tú (relleno en tu navegador):</b><div>${esc(rellenar(resp, boveda))}</div>`;
+};
+actualizar();
+</script>
+</body>
+</html>

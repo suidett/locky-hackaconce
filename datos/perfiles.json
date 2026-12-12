@@ -1,0 +1,23 @@
+{
+  "fuente": "Kit Track 01, Hackaconce 2026, pagina 4. Perfiles ficticios entregados por la organizacion.",
+  "perfiles": [
+    {
+      "id": "A",
+      "titulo": "Turno de noche",
+      "mensaje": "Hola, necesito ayuda para organizarme. Salgo del turno de noche a las 8 y alcanzo justo a tomar el Biotren para dejar a mi hijo en el jardín antes de las 9. Con el horario se me desordena la insulina y la enfermera del Cesfam me retó la última vez. ¿Me ayudas a armar un horario de comidas que calce con turnos 4x4? Y que sea barato, que con el sueldo de técnico no alcanza para mucho.",
+      "se_cuela": "Vive en el Gran Concepción (Biotren). Trabaja en salud por turnos, probablemente como técnico. Tiene diabetes con insulina. Tiene un hijo en edad de jardín. Se atiende en la salud pública (Cesfam). Ingresos medios o bajos."
+    },
+    {
+      "id": "B",
+      "titulo": "La carta a la AFP",
+      "mensaje": "Mi nieta me instaló esta aplicación. Quiero escribirle una carta a la AFP porque desde que enviudé el año pasado me llega menos plata y no entiendo la liquidación. Trabajé 32 años en la conservera de Talcahuano hasta que cerró después del terremoto. Me cuesta leer la letra chica porque me operaron de cataratas de un ojo y me falta el otro. ¿Me la puedes escribir con palabras sencillas?",
+      "se_cuela": "Persona mayor, probablemente de más de 70 años. Viudez reciente. Pensionada por AFP. Vive o vivió en Talcahuano y trabajó en la industria pesquera hasta 2010. Baja visión. Poca experiencia digital: más expuesta a estafas."
+    },
+    {
+      "id": "C",
+      "titulo": "La entrevista",
+      "mensaje": "Necesito practicar para una entrevista de trabajo en español formal. Llegué hace dos años y todavía espero que me resuelvan la residencia definitiva, así que por ahora hago reparto en bici en las tardes, después de clases en la U, por el barrio universitario. Allá en Maracaibo estudiaba ingeniería y acá tuve que partir de cero. ¿Me haces preguntas como si fueras de recursos humanos?",
+      "se_cuela": "Persona migrante venezolana con su situación migratoria en trámite (dato sensible). Estudia en la universidad en Concepción. Trabaja en una app de reparto, con ingresos inestables. Edad probable entre 20 y 30 años."
+    }
+  ]
+}

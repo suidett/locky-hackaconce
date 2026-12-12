@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Locky · Antes de enviar",
+  "version": "0.4.0",
+  "description": "Antes de enviar, te avisa si lo que escribes apunta a ti. Después, lleva el registro de qué empresas tienen tus datos y te ayuda a pedir que los eliminen. Todo en tu navegador.",
+  "permissions": ["activeTab", "scripting", "cookies"],
+  "host_permissions": ["https://api.anthropic.com/*"],
+  "background": { "service_worker": "src/fondo.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://chat.deepseek.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["src/contenido.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["src/formularios.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "16": "iconos/locky-16.png", "32": "iconos/locky-32.png", "48": "iconos/locky-48.png", "128": "iconos/locky-128.png" },
+  "action": { "default_title": "Locky", "default_popup": "ventana.html", "default_icon": { "16": "iconos/locky-16.png", "32": "iconos/locky-32.png" } }
+}

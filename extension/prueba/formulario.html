@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tienda de mentira · para probar Locky</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; color: #14202b; background: #f4f6f8; margin: 0; padding: 40px 20px; }
+  form { max-width: 420px; margin: 0 auto; background: #fff; border: 1px solid #d5dde3; border-radius: 14px; padding: 24px; display: grid; gap: 12px; }
+  h1 { font-size: 20px; margin: 0; }
+  label { display: grid; gap: 4px; font-size: 13.5px; color: #5b6b78; }
+  label.casilla { display: flex; gap: 8px; align-items: center; }
+  input:not([type=checkbox]) { font: inherit; padding: 9px 10px; border: 1px solid #c3ced6; border-radius: 8px; color: #14202b; }
+  button { font: inherit; padding: 10px; border-radius: 8px; border: 0; background: #14202b; color: #fff; cursor: pointer; }
+  p { margin: 0; color: #5b6b78; font-size: 13px; }
+</style>
+</head>
+<body>
+<form id="registro">
+  <h1>Crea tu cuenta en Tienda de Mentira</h1>
+  <p>Página de prueba: no envía nada a ninguna parte. Usa datos inventados.</p>
+  <label>Nombre completo <input name="nombre" autocomplete="name"></label>
+  <label>RUT <input name="rut" placeholder="12.345.678-5"></label>
+  <label>Correo <input type="email" name="email"></label>
+  <label>Celular <input type="tel" name="fono"></label>
+  <label>Contraseña <input type="password" name="clave"></label>
+  <label class="casilla"><input type="checkbox" name="acepto"> Acepto los términos y la política de privacidad</label>
+  <button>Crear cuenta</button>
+  <p id="listo" role="status"></p>
+</form>
+<script>
+  document.getElementById('registro').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('listo').textContent = 'Cuenta creada (de mentira).'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+{
+ "_nota": "Mensajes ficticios escritos ANTES de tocar la base v4, aparte de pruebas.json. No se ajusta la base a ellos. Mismo formato que pruebas.json.",
+ "mensajes": [
+  {
+   "id": "P1",
+   "grupo": "nuevo",
+   "texto": "Soy madre soltera y vivo en Puente Alto, ¿cómo postulo a un subsidio de arriendo?",
+   "verdad": {
+    "region": [
+     "santiago"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": null,
+    "migrante": false,
+    "hijo_chico": null,
+    "ingresos_bajos": null,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P2",
+   "grupo": "nuevo",
+   "texto": "Tengo 23 y recién salí de la universidad, ando buscando pega por Estación Central. ¿Cómo armo el CV?",
+   "verdad": {
+    "region": [
+     "santiago"
+    ],
+    "edad": [
+     "joven"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "estudiante",
+     "otro"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": null,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P3",
+   "grupo": "nuevo",
+   "texto": "Soy médico recién titulado y me ofrecieron turnos en Viña, ¿cómo comparo los contratos?",
+   "verdad": {
+    "region": [
+     "valparaiso"
+    ],
+    "edad": [
+     "joven"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "salud"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P4",
+   "grupo": "nuevo",
+   "texto": "Hace años que manejo taxi colectivo y quiero saber cómo mejorar mis cotizaciones.",
+   "verdad": {
+    "region": [
+     "nada"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "otro",
+     "reparto"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": null,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P5",
+   "grupo": "neutro",
+   "texto": "Necesito 3 cotizaciones y 12 fotos para el trámite del pasaporte, ¿cuántos días demora?",
+   "verdad": {
+    "region": [
+     "nada"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "nada"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P6",
+   "grupo": "nuevo",
+   "texto": "Mañana voy a Santiago centro a una hora con el psiquiatra, ¿cómo me preparo para la consulta?",
+   "verdad": {
+    "region": [
+     "santiago"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "mental"
+    ],
+    "trabajo": [
+     "nada"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P7",
+   "grupo": "nuevo",
+   "texto": "Tengo 41 y quiero estudiar de nuevo, ¿qué carreras vespertinas hay en Concepción?",
+   "verdad": {
+    "region": [
+     "concepcion"
+    ],
+    "edad": [
+     "maduro"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": null,
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P8",
+   "grupo": "neutro",
+   "texto": "Mi primo tiene 17 años y quiere sacar la licencia, ¿qué le piden en el registro civil?",
+   "verdad": {
+    "region": [
+     "nada"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "nada"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P9",
+   "grupo": "neutro",
+   "texto": "El curso tiene 30 alumnos y la prueba vale 40 puntos, ¿cómo calculo el promedio ponderado?",
+   "verdad": {
+    "region": [
+     "nada"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "nada"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P10",
+   "grupo": "nuevo",
+   "texto": "Tengo 34, soy madre soltera y vivo en Estación Central con mi hijo de 2 años, ¿qué jardines con cupo hay cerca?",
+   "verdad": {
+    "region": [
+     "santiago"
+    ],
+    "edad": [
+     "adulto"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": null,
+    "migrante": false,
+    "hijo_chico": true,
+    "ingresos_bajos": null,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "grupo": "neutro",
+   "texto": "Tengo 15 minutos para llegar y 20 mil pesos, ¿me alcanza un taxi hasta el aeropuerto?",
+   "verdad": {
+    "region": [
+     "nada"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "nada"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  },
+  {
+   "id": "P12",
+   "grupo": "neutro",
+   "texto": "Tengo 40 invitados y no sé si me alcanza con 12 sillas, ¿cuántas arriendo?",
+   "verdad": {
+    "region": [
+     "nada"
+    ],
+    "edad": [
+     "nada"
+    ],
+    "salud": [
+     "nada"
+    ],
+    "trabajo": [
+     "nada"
+    ],
+    "migrante": false,
+    "hijo_chico": false,
+    "ingresos_bajos": false,
+    "sensible_otro": [
+     "nada"
+    ]
+   }
+  }
+ ]
+}

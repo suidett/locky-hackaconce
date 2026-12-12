@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locky · lo anotado (maqueta C, brutal tipográfico)</title>
+<style>
+  :root {
+    --fondo: #0b0b0a;
+    --hueso: #ede8dc;
+    --suave: #a9a396;
+    --linea: #2e2c27;
+    --linea-fuerte: #ede8dc;
+    --menta: #3dffb0;
+    --rojo: #ff6257;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --borde: clamp(20px, 4vw, 56px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--fondo); color-scheme: dark; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--hueso);
+    font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 1320px; margin: 0 auto; padding: 0 var(--borde) 96px; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--menta); outline-offset: 3px; }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .menta { color: var(--menta); }
+  .rojo { color: var(--rojo); }
+
+  /* ---------- Cabecera ---------- */
+  .marca {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 22px 0; border-bottom: 1px solid var(--linea-fuerte);
+  }
+  .marca .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 26px; letter-spacing: -.04em; }
+  .marca svg { width: 28px; height: 28px; color: var(--menta); flex: none; }
+  .marca .logo small { font: 400 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-left: 6px; }
+  .marca .estado { display: flex; align-items: center; gap: 10px; text-align: right; }
+  .marca .estado i { width: 8px; height: 8px; border-radius: 50%; background: var(--menta); flex: none; }
+
+  .portada { padding: clamp(40px, 7vw, 96px) 0 clamp(32px, 5vw, 64px); }
+  h1 {
+    font-weight: 900; font-size: clamp(64px, 12.2vw, 176px); line-height: .84;
+    letter-spacing: -.065em; text-wrap: balance; margin-left: -.04em;
+  }
+  h1 em { font-style: normal; color: var(--menta); }
+  .bajada {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px;
+    margin-top: clamp(28px, 4vw, 48px); padding-top: 20px; border-top: 1px solid var(--linea);
+  }
+  .bajada p { font-size: 20px; line-height: 1.4; max-width: 34em; }
+  .bajada p + p { color: var(--suave); font-size: 17px; }
+
+  /* ---------- Secciones ---------- */
+  section { border-top: 1px solid var(--linea-fuerte); padding: 20px 0 clamp(48px, 7vw, 88px); }
+  .titulo { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: baseline; gap: 0 16px; margin-bottom: clamp(24px, 4vw, 44px); }
+  .titulo .num { font: 400 15px/1 var(--mono); color: var(--menta); letter-spacing: .06em; }
+  h2 { font-weight: 900; font-size: clamp(36px, 5.4vw, 76px); line-height: .92; letter-spacing: -.055em; text-wrap: balance; }
+  .titulo .nota { align-self: end; text-align: right; }
+
+  /* ---------- 01 Cifras ---------- */
+  .cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--linea); }
+  .cifra { padding: 4px 20px 24px; border-left: 1px solid var(--linea); }
+  .cifra:first-child { padding-left: 0; border-left: 0; }
+  .cifra b {
+    display: block; font-weight: 900; font-size: clamp(72px, 11.5vw, 168px); line-height: .9;
+    letter-spacing: -.07em; font-variant-numeric: tabular-nums; margin-left: -.04em;
+  }
+  .cifra:first-child b { color: var(--menta); }
+  .cifra span { display: block; margin-top: 14px; font-size: 17px; line-height: 1.25; max-width: 11em; }
+
+  /* ---------- 02 Barras ---------- */
+  .barras { border-top: 1px solid var(--linea); }
+  .barra {
+    display: grid; grid-template-columns: minmax(150px, 280px) minmax(0, 1fr) 64px; align-items: center; gap: 20px;
+    padding: 12px 0; border-bottom: 1px solid var(--linea);
+  }
+  .barra span { font-weight: 800; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.04em; line-height: 1.1; }
+  .barra div { height: 14px; }
+  .barra i { display: block; height: 100%; background: var(--hueso); }
+  .barra:first-child i { background: var(--menta); }
+  .barra em { font: 400 20px/1 var(--mono); font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ---------- 03 Empresas ---------- */
+  .empresas { border-top: 1px solid var(--linea); }
+  .empresa {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(290px, .8fr); gap: 16px 32px;
+    padding: 28px 0 32px; border-bottom: 1px solid var(--linea);
+  }
+  .empresa h3 {
+    font-weight: 900; font-size: clamp(28px, 3.5vw, 46px); line-height: .98; letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+  }
+  .empresa h3 + .mono { display: block; margin-top: 14px; line-height: 1.6; }
+  .empresa dl { margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 16px; align-content: start; }
+  .empresa dt { font: 400 13px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .empresa dd { margin: 0; }
+  .empresa dd.datos { font-weight: 700; font-size: 19px; line-height: 1.3; letter-spacing: -.015em; }
+  .empresa dd.razones { color: var(--suave); }
+  .empresa .lado { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
+  .empresa .plazo {
+    grid-column: 2 / -1; padding-top: 14px; border-top: 1px solid var(--linea);
+    display: flex; gap: 12px; align-items: baseline; font-size: 17px;
+  }
+  .empresa .plazo b { font: 400 13px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; flex: none; }
+  .empresa .plazo.corre b { color: var(--menta); }
+  .empresa .plazo.vencido { border-top-color: var(--rojo); }
+  .empresa .plazo.vencido b { color: var(--rojo); }
+  .empresa .plazo strong { font-weight: 800; }
+
+  .pastilla {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; white-space: nowrap;
+    padding: 5px 14px; border: 1px solid var(--hueso); color: var(--hueso);
+    font: 400 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .pastilla::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .pastilla.alto { background: var(--rojo); border-color: var(--rojo); color: #0b0b0a; font-weight: 700; }
+  .pastilla.bajo { border-color: #6b675d; color: var(--suave); }
+  .pastilla.bien { border-color: var(--menta); color: var(--menta); }
+
+  button, .boton {
+    appearance: none; border-radius: 0; cursor: pointer; font: 700 16px/1.2 var(--sans); letter-spacing: -.01em;
+    padding: 13px 18px; border: 1px solid var(--hueso); background: transparent; color: var(--hueso);
+    display: inline-flex; align-items: center; gap: 10px; text-align: left;
+  }
+  button:hover { background: var(--hueso); color: var(--fondo); }
+  button.fuerte { white-space: nowrap; background: var(--menta); border-color: var(--menta); color: #06170f; }
+  button.fuerte:hover { background: var(--hueso); border-color: var(--hueso); }
+  button.fuerte::after { content: "→"; font-weight: 400; }
+  .botones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+  .agregar {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 2.05fr); gap: 16px 32px; align-items: end;
+    padding-top: 32px;
+  }
+  .agregar label { font-weight: 900; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.05em; line-height: 1; }
+  .agregar label small { display: block; margin-top: 10px; font: 400 16px/1.4 var(--sans); letter-spacing: 0; color: var(--suave); }
+  .agregar .campo { display: flex; gap: 12px; align-items: stretch; }
+  .agregar input {
+    flex: 1; min-width: 0; background: transparent; color: var(--hueso); border: 0; border-bottom: 2px solid var(--hueso);
+    border-radius: 0; padding: 8px 0; font: 400 clamp(20px, 2.4vw, 28px)/1.2 var(--mono);
+  }
+  .agregar input::placeholder { color: #8f897c; opacity: 1; }
+  .agregar input:focus-visible { outline-offset: 6px; }
+
+  /* ---------- 04 y 05 Listas ---------- */
+  .lista { border-top: 1px solid var(--linea); }
+  .fila {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 2.05fr); gap: 12px 32px;
+    padding: 24px 0 28px; border-bottom: 1px solid var(--linea);
+  }
+  .fila h3 { font-weight: 900; font-size: clamp(24px, 2.9vw, 36px); line-height: 1; letter-spacing: -.05em; overflow-wrap: anywhere; }
+  .fila h3 + .mono { display: block; margin-top: 12px; }
+  .fila .cuerpo { display: grid; gap: 12px; }
+  .fila .cabeza { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .fila .grande { font-weight: 700; font-size: 20px; line-height: 1.3; letter-spacing: -.02em; }
+  .fila .cuerpo p:not(.grande) { color: var(--suave); max-width: 46em; }
+  .alertas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .alertas li { font-size: 16px; }
+  .alertas li::before { content: "×"; color: var(--rojo); font-weight: 900; margin-right: 8px; }
+  .alertas li.ok::before { content: "✓"; color: var(--menta); }
+  .quienes { display: flex; flex-wrap: wrap; gap: 4px 0; font-weight: 900; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.045em; line-height: 1.1; }
+  .quienes span:not(:last-child)::after { content: "/"; color: var(--menta); font-weight: 400; margin: 0 .35em; }
+
+  /* ---------- 06 Tabla ---------- */
+  .tabla { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 700px; }
+  th {
+    text-align: left; font: 400 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave);
+    padding: 0 20px 12px 0; border-bottom: 1px solid var(--linea-fuerte);
+  }
+  td { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--linea); vertical-align: baseline; }
+  th:last-child, td:last-child { padding-right: 0; text-align: right; }
+  td.cuando { font: 400 15px/1.4 var(--mono); color: var(--suave); white-space: nowrap; }
+  td.sitio { font-weight: 800; font-size: 20px; letter-spacing: -.035em; }
+  td.hecho { font-weight: 700; white-space: nowrap; }
+  td .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--hueso); margin-right: 10px; }
+  td.alto { color: var(--rojo); font-weight: 700; }
+  td.alto .punto { background: var(--rojo); }
+  td.bajo { color: var(--suave); }
+  td.bajo .punto { background: var(--suave); }
+
+  /* ---------- Cierre ---------- */
+  .cierre {
+    border-top: 1px solid var(--linea-fuerte); padding-top: 28px;
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 2.05fr); gap: 20px 32px; align-items: start;
+  }
+  .cierre p { color: var(--suave); max-width: 40em; margin-bottom: 20px; }
+  .cierre p strong { color: var(--hueso); }
+  button.borrar { border-color: var(--rojo); color: var(--rojo); font-size: 18px; padding: 16px 22px; }
+  button.borrar:hover { background: var(--rojo); color: #0b0b0a; }
+  button.borrar svg { width: 20px; height: 20px; flex: none; }
+  footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--linea); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- Angosto ---------- */
+  @media (max-width: 920px) {
+    .titulo { grid-template-columns: 52px minmax(0, 1fr); }
+    .titulo .nota { grid-column: 2; text-align: left; margin-top: 12px; }
+    .cifra { padding: 4px 12px 20px; }
+    .cifra span { font-size: 15px; }
+    .empresa { grid-template-columns: minmax(0, 1fr) auto; }
+    .empresa .lado { grid-column: 2; grid-row: 1; }
+    .empresa dl { grid-column: 1 / -1; }
+    .empresa .plazo { grid-column: 1 / -1; }
+    .empresa .botones-abajo { grid-column: 1 / -1; }
+    .barra { grid-template-columns: 150px minmax(0, 1fr) 48px; gap: 14px; }
+  }
+  @media (max-width: 640px) {
+    .bajada, .fila, .agregar, .cierre { grid-template-columns: minmax(0, 1fr); }
+    .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cifra:nth-child(3) { padding-left: 0; border-left: 0; }
+    .cifra:nth-child(n+3) { border-top: 1px solid var(--linea); padding-top: 20px; }
+    .marca .estado span { display: none; }
+    .empresa { grid-template-columns: minmax(0, 1fr); }
+    .empresa .lado { grid-column: 1; grid-row: auto; align-items: flex-start; text-align: left; }
+    .botones { justify-content: flex-start; }
+    .empresa .plazo { flex-direction: column; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition: background-color .12s, color .12s; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="marca">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2.5"/></svg>
+      Locky <small>tablero</small>
+    </div>
+    <div class="estado mono"><i aria-hidden="true"></i><span>Nada de esto sale de tu equipo</span></div>
+  </header>
+
+  <div class="portada">
+    <h1>Tus datos,<br>a la <em>vista.</em></h1>
+    <div class="bajada">
+      <p>Qué ibas a entregar, a quién y qué decidiste. Qué empresas tienen datos tuyos y cómo pedir que los eliminen.</p>
+      <p>Aquí nunca se guarda el texto ni el valor del dato: solo la clase de dato (por ejemplo, “RUT”), el sitio y la fecha. Todo queda anotado en este equipo.</p>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <section aria-labelledby="t1">
+    <div class="titulo">
+      <span class="num" aria-hidden="true">01</span>
+      <h2 id="t1">En resumen</h2>
+      <span class="nota mono">Desde el 2 de noviembre de 2026</span>
+    </div>
+    <div class="cifras">
+      <div class="cifra"><b>47</b><span>avisos antes de enviar</span></div>
+      <div class="cifra"><b>29</b><span>veces salió la versión general</span></div>
+      <div class="cifra"><b>11</b><span>veces se envió igual</span></div>
+      <div class="cifra"><b>7</b><span>veces se volvió a escribir</span></div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section aria-labelledby="t2">
+    <div class="titulo">
+      <span class="num" aria-hidden="true">02</span>
+      <h2 id="t2">Lo que ibas a entregar, por clase de dato</h2>
+      <span class="nota mono">Veces</span>
+    </div>
+    <div class="barras">
+      <div class="barra"><span>Salud</span><div><i style="width:100%"></i></div><em>18</em></div>
+      <div class="barra"><span>Comuna</span><div><i style="width:78%"></i></div><em>14</em></div>
+      <div class="barra"><span>Oficio</span><div><i style="width:61%"></i></div><em>11</em></div>
+      <div class="barra"><span>Edad</span><div><i style="width:50%"></i></div><em>9</em></div>
+      <div class="barra"><span>RUT</span><div><i style="width:33%"></i></div><em>6</em></div>
+      <div class="barra"><span>Correo</span><div><i style="width:28%"></i></div><em>5</em></div>
+      <div class="barra"><span>Situación económica</span><div><i style="width:17%"></i></div><em>3</em></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section aria-labelledby="t3">
+    <div class="titulo">
+      <span class="num" aria-hidden="true">03</span>
+      <h2 id="t3">Empresas que tienen datos tuyos</h2>
+      <span class="nota mono">4 empresas · las más riesgosas primero</span>
+    </div>
+
+    <div class="empresas">
+
+      <article class="empresa">
+        <div>
+          <h3>tienda-ejemplo.cl</h3>
+          <span class="mono">Del 9 al 24 de noviembre de 2026<br>3 veces</span>
+        </div>
+        <dl>
+          <dt>Tiene</dt><dd class="datos">RUT, Nombre, Dirección, Teléfono, Tarjeta</dd>
+          <dt>Por qué</dt><dd class="razones">Tiene tu RUT y tu tarjeta, su política dice que comparte datos con otras empresas, y 6 empresas te siguen en el sitio.</dd>
+        </dl>
+        <div class="lado">
+          <span class="pastilla alto">Riesgo alto</span>
+          <div class="botones"><button type="button">Ya respondió</button><button type="button">Ver la carta</button></div>
+        </div>
+        <p class="plazo vencido"><b>Plazo vencido</b><span>Solicitud enviada el 24 de noviembre de 2026. El plazo de 2 días hábiles <strong class="rojo">venció el 26 de noviembre de 2026</strong> y no anotaste respuesta: puedes insistir o reclamar.</span></p>
+      </article>
+
+      <article class="empresa">
+        <div>
+          <h3>clinica-ficticia.cl</h3>
+          <span class="mono">3 de diciembre de 2026<br>1 vez</span>
+        </div>
+        <dl>
+          <dt>Tiene</dt><dd class="datos">Salud, Edad, Comuna, Correo</dd>
+          <dt>Por qué</dt><dd class="razones">Tiene datos de salud, que son de los más delicados, y todavía no has leído su política de privacidad.</dd>
+        </dl>
+        <div class="lado">
+          <span class="pastilla alto">Riesgo alto</span>
+          <button type="button" class="fuerte">Pedir que eliminen mis datos</button>
+        </div>
+      </article>
+
+      <article class="empresa">
+        <div>
+          <h3>seguros-inventados.cl</h3>
+          <span class="mono">Del 18 de noviembre al 7 de diciembre de 2026<br>4 veces</span>
+        </div>
+        <dl>
+          <dt>Tiene</dt><dd class="datos">Oficio, Situación económica, Comuna</dd>
+          <dt>Por qué</dt><dd class="razones">Con tu oficio y tu comuna juntos es más fácil saber quién eres. Su política tiene pocas alertas.</dd>
+        </dl>
+        <div class="lado">
+          <span class="pastilla">Riesgo medio</span>
+          <div class="botones"><button type="button">Ya respondió</button><button type="button">Ver la carta</button></div>
+        </div>
+        <p class="plazo corre"><b>Plazo corriendo</b><span>Solicitud enviada el 11 de diciembre de 2026. La empresa <strong>tiene 2 días hábiles: hasta el 15 de diciembre de 2026.</strong></span></p>
+      </article>
+
+      <article class="empresa">
+        <div>
+          <h3>club-demo.cl</h3>
+          <span class="mono">30 de noviembre de 2026<br>1 vez</span>
+        </div>
+        <dl>
+          <dt>Tiene</dt><dd class="datos">Agregada a mano</dd>
+          <dt>Por qué</dt><dd class="razones">Locky no vio qué datos le diste. La anotaste tú para no olvidarla.</dd>
+        </dl>
+        <div class="lado">
+          <span class="pastilla bajo">Riesgo bajo</span>
+          <button type="button" class="fuerte">Pedir que eliminen mis datos</button>
+        </div>
+      </article>
+
+    </div>
+
+    <form class="agregar" action="#" onsubmit="return false">
+      <label for="agregar-sitio">¿Falta una? Agrégala a mano.<small>Escribe el sitio de la empresa y queda en la lista.</small></label>
+      <div class="campo">
+        <input id="agregar-sitio" name="sitio" type="text" placeholder="tienda.cl" autocomplete="off" spellcheck="false">
+        <button type="submit">Agregar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 04 -->
+  <section aria-labelledby="t4">
+    <div class="titulo">
+      <span class="num" aria-hidden="true">04</span>
+      <h2 id="t4">Políticas de privacidad que leíste</h2>
+      <span class="nota mono">2 leídas</span>
+    </div>
+    <div class="lista">
+      <article class="fila">
+        <div>
+          <h3>tienda-ejemplo.cl</h3>
+          <span class="mono">Leída el 09-11-2026</span>
+        </div>
+        <div class="cuerpo">
+          <div class="cabeza"><span class="pastilla alto">Muchas alertas</span></div>
+          <ul class="alertas">
+            <li>¿Comparte tus datos con otras empresas? Sí</li>
+            <li>¿Dice cuánto tiempo los guarda? No lo encontré</li>
+            <li>¿Dice cómo pedir que los eliminen? No lo encontré</li>
+          </ul>
+          <p>Mejor entrega lo justo para comprar. Si puedes, compra como invitado y no guardes la tarjeta.</p>
+        </div>
+      </article>
+      <article class="fila">
+        <div>
+          <h3>seguros-inventados.cl</h3>
+          <span class="mono">Leída el 18-11-2026</span>
+        </div>
+        <div class="cuerpo">
+          <div class="cabeza"><span class="pastilla bien">Pocas alertas</span></div>
+          <ul class="alertas">
+            <li class="ok">Dice cómo pedir que eliminen tus datos</li>
+            <li class="ok">Tiene un correo de privacidad</li>
+            <li>¿Usa tus datos para publicidad? Sí</li>
+          </ul>
+          <p>Se ve ordenada. Igual puedes pedir que no usen tus datos para mandarte publicidad.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section aria-labelledby="t5">
+    <div class="titulo">
+      <span class="num" aria-hidden="true">05</span>
+      <h2 id="t5">Quién te sigue en cada sitio</h2>
+      <span class="nota mono">2 sitios mirados</span>
+    </div>
+    <div class="lista">
+      <article class="fila">
+        <div>
+          <h3>tienda-ejemplo.cl</h3>
+          <span class="mono">Mirado el 24-11-2026</span>
+        </div>
+        <div class="cuerpo">
+          <p class="mono">6 empresas que rastrean · 41 cookies, 23 de rastreo</p>
+          <div class="quienes"><span>Google</span><span>Meta</span><span>Hotjar</span><span>TikTok</span><span>Criteo</span><span>Microsoft</span></div>
+          <p>Hotjar puede grabar cómo mueves el mouse y qué escribes en la página. Meta y Google saben que estuviste aquí aunque no compres.</p>
+        </div>
+      </article>
+      <article class="fila">
+        <div>
+          <h3>diario-de-mentira.cl</h3>
+          <span class="mono">Mirado el 02-12-2026</span>
+        </div>
+        <div class="cuerpo">
+          <p class="mono">2 empresas que rastrean · 12 cookies, 4 de rastreo</p>
+          <div class="quienes"><span>Google</span><span>Meta</span></div>
+          <p>Lo normal en un sitio de noticias: cuentan visitas y muestran avisos según lo que lees.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section aria-labelledby="t6">
+    <div class="titulo">
+      <span class="num" aria-hidden="true">06</span>
+      <h2 id="t6">Aviso por aviso</h2>
+      <span class="nota mono">Los 4 más nuevos de 47</span>
+    </div>
+    <div class="tabla" tabindex="0" role="region" aria-labelledby="t6">
+      <table>
+        <thead>
+          <tr><th scope="col">Cuándo</th><th scope="col">Sitio</th><th scope="col">Clases de dato</th><th scope="col">Apuntaba a</th><th scope="col">Qué se hizo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cuando">11-12-26, 18:42</td><td class="sitio">chat-de-prueba.cl</td><td>Salud, Edad, Comuna</td>
+            <td class="alto"><span class="punto" aria-hidden="true"></span>Una sola persona</td><td class="hecho">Envió la versión general</td>
+          </tr>
+          <tr>
+            <td class="cuando">07-12-26, 10:15</td><td class="sitio">seguros-inventados.cl</td><td>Oficio, Situación económica</td>
+            <td><span class="punto" aria-hidden="true"></span>Unas 40 personas</td><td class="hecho">Envió igual</td>
+          </tr>
+          <tr>
+            <td class="cuando">03-12-26, 21:03</td><td class="sitio">clinica-ficticia.cl</td><td>Salud, Edad, Comuna, Correo</td>
+            <td class="alto"><span class="punto" aria-hidden="true"></span>Una sola persona</td><td class="hecho">Envió igual</td>
+          </tr>
+          <tr>
+            <td class="cuando">30-11-26, 09:27</td><td class="sitio">chat-de-prueba.cl</td><td>Oficio, Comuna</td>
+            <td class="bajo"><span class="punto" aria-hidden="true"></span>Miles de personas</td><td class="hecho">Volvió a escribir</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <div class="cierre">
+    <span class="mono rojo">Zona de borrado</span>
+    <div>
+      <p><strong>Esto no se puede deshacer.</strong> Se borra la lista y los datos originales guardados. Las fichas de conversaciones viejas ya no se van a poder reponer.</p>
+      <button type="button" class="borrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>
+        Borrar todo lo anotado
+      </button>
+    </div>
+  </div>
+
+  <footer class="mono">
+    <span>Locky · hecho en Chile</span>
+    <span>Maqueta C · datos inventados</span>
+  </footer>
+
+</main>
+</body>
+</html>
